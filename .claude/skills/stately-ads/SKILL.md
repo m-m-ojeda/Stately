@@ -19,7 +19,7 @@ All output is in **English** (US): copy, captions, file names, notes. The team i
 6. **Colors:** brand palette only (`references/brand-identity.md`). Type is Cream `#F2EFE6` (Branded) or white (Native captions). Dark Citrus `#E1EB75` is an accent, used sparingly.
 7. **Logo:** only the current wordmark from `assets/logos/`. Never the old gold serif logo or the old black/gold box.
 8. **AI-generated shots:** no golden-hour lighting, no people smiling with teeth showing. No synthetic-talent disclaimer is needed.
-9. **Copy comes from the script.** Messaging, claims, prices and offers come only from the brief or script. Never invent a claim, price, number or testimonial.
+9. **Copy comes from the script.** Messaging, claims, prices and offers come only from the brief or script. Never invent a claim, price, number or testimonial. Check script claims against `references/website.md` and flag contradictions (e.g. "free returns": Stately does exchanges, not refunds).
 10. **Audio:** final mix at −14 LUFS integrated, true peak ≤ −1 dBTP. Music (from Artlist, attached per ad) ducks under voice.
 
 ## Workflow
@@ -44,6 +44,7 @@ All output is in **English** (US): copy, captions, file names, notes. The team i
 | Caption and title styles, sizes, positions | `references/typography-and-captions.md` |
 | Safe zones, specs, lengths, audio | `references/formats-and-safe-zones.md` |
 | Story structures, hooks, beats | `references/storytelling.md` |
+| Positioning, plans, proof points, voice, words to avoid (statelymen.com) | `references/website.md` |
 | The five client personas | `references/client-personas.md` (looks in `assets/personas/`) |
 | Shot types, lighting, grading, pacing | `references/shots-and-visual-style.md` |
 | What the brand rejected | `references/dos-and-donts.md` (images in `assets/examples/dont/`) |

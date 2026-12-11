@@ -59,7 +59,7 @@ Creator to camera, energetic. Title card → numbered sections (`native-title`) 
 
 ## Writing on-screen copy
 
-- Copy, claims and offers come from the script in the brief. If the script has no on-screen text, derive it from the voiceover, not from your own ideas.
+- Copy, claims and offers come from the script in the brief. If the script has no on-screen text, derive it from the voiceover, not from your own ideas. For brand voice and to fact-check claims, see `website.md`.
 - Use brand language: "stylist-picked outfits", "delivered to your door", "a real stylist", "premium brand pieces", "dress your age", "dressing sharp", "style quiz", "bonus outfit in your first two boxes" (only if the brief's offer says so).
 - Avoid: "cheap", "deal of the year", hype superlatives, fake urgency, "alpha", "boss", fashion jargon.
 - The endcard says "Take your style quiz". Don't repeat the CTA as on-screen text unless the script asks.

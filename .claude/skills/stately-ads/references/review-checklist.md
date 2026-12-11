@@ -16,6 +16,7 @@ Run after `qa.mjs` passes. Look at `exports/review/<file>_sheet.jpg` (frames wit
 - [ ] AI shots: no golden-hour light, no toothy smiles, no warped hands or garbled text.
 - [ ] Talent looks real; outfit level matches the persona.
 - [ ] Every claim, price or offer on screen is in the script.
+- [ ] Nothing contradicts the site (`website.md`, "Words to avoid"): no "free returns"/refunds, no "algorithm", no "pay for what you keep".
 
 ## Frame
 - [ ] Faces, the box and the outfit are inside the safe zone in both formats (the 4:5 crop didn't cut heads or hooks).
