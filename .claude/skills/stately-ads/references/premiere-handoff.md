@@ -19,7 +19,7 @@ Output in `projects/<ad>/exports/premiere/`:
 | V2 | HyperFrames/graphic overlays |
 | V3 | Text graphics (one clip per text item) |
 | V4 | Safe-zone guide, **disabled**. Enable it to check framing and keep it disabled for export |
-| A1 | Clip audio (where `audio: true`), with gain |
+| A1 | Clip audio (where `audio: true`) and the `dialogue` segments, with gain |
 | A2 | Voiceover |
 | A3 | Music, with gain |
 | Markers | One sequence marker per text item, with its copy, so the editor can read the script on the timeline |
@@ -35,6 +35,9 @@ Output in `projects/<ad>/exports/premiere/`:
 | Endcard | IvyOra swashes (also not in the render) |
 
 ## Notes for editors
+
+- **Before exporting from Premiere:** set the mix to −14 LUFS (the render's loudness and ducking are not in the XML; the music comes in at its flat `gainDb`), and keep the safe-zone guide (V4) disabled.
+- **Dialogue:** the voice is on A1 in pieces, independent of the picture, so B-roll can be moved or swapped without touching the audio. Where his face is on screen, the picture is the same take at the same source time (lip sync); keep them together if you retime.
 
 - **Media paths** are absolute. If media shows offline (another machine or a different drive letter), use **Link Media** and point to the project folder; Premiere relinks the rest.
 - **Framing check:** centered crops (focus 0.5) are exact. For clips with an off-center `framing`, toggle V4 and compare against the rendered MP4. If the position differs, adjust Position in Effect Controls.

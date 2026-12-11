@@ -7,13 +7,16 @@ Run after `qa.mjs` passes. Look at `exports/review/<file>_sheet.jpg` (frames wit
 - [ ] The hook speaks to the brief's persona in their words, with none of their turn-offs.
 - [ ] The box or product appears in the first 40% of the runtime.
 - [ ] The mechanism is clear (stylist picks → delivered → worn), as the script intends.
+- [ ] When he names Stately, the brand is on screen (site, quiz, box).
+- [ ] Talking head + B-roll: after the product reveal, B-roll shots are ~0.7–1.2 s and cut on the music; the CTA line is on camera.
+- [ ] Outfit shots show him posing or showing the outfit, not explaining it.
 - [ ] It ends on the endcard; no second CTA.
 
 ## Brand
 - [ ] One mode only (Branded or Native) and its presets only.
 - [ ] Palette only; type color correct for the mode.
 - [ ] No old logo or old box anywhere in the footage.
-- [ ] AI shots: no golden-hour light, no toothy smiles, no warped hands or garbled text.
+- [ ] AI shots: no golden-hour light, no toothy smiles, no warped hands or garbled text. (Smiles on real talent are fine.)
 - [ ] Talent looks real; outfit level matches the persona.
 - [ ] Every claim, price or offer on screen is in the script.
 - [ ] Nothing contradicts the site (`website.md`, "Words to avoid"): no "free returns"/refunds, no "algorithm", no "pay for what you keep".
@@ -24,6 +27,7 @@ Run after `qa.mjs` passes. Look at `exports/review/<file>_sheet.jpg` (frames wit
 - [ ] No letterboxing or blurred fills.
 
 ## Sound
+- [ ] Talking head: the voice is in sync with the lips wherever his face is on screen.
 - [ ] Music doesn't fight the voice; there are no gaps between clips.
 - [ ] Music fades under the endcard.
 - [ ] QA loudness passed (−14 LUFS ±1, TP ≤ −1).

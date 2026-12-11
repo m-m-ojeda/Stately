@@ -50,6 +50,13 @@ function buildAudio() {
     chains.push(`[${k}:a]${prep},volume=${c.gainDb}dB,afade=t=in:d=0.012,afade=t=out:st=${round3(fadeOut)}:d=0.012,adelay=${Math.round(c.start * 1000)}:all=1[d${k}]`);
     dialog.push(`[d${k}]`);
   }
+  for (const d of tl.dialogue) {
+    const k = countInputs(inputs);
+    inputs.push('-ss', String(d.in), '-t', String(d.dur), '-i', d.abs);
+    const fadeOut = Math.max(0, d.dur - 0.012);
+    chains.push(`[${k}:a]${prep},volume=${d.gainDb}dB,afade=t=in:d=0.012,afade=t=out:st=${round3(fadeOut)}:d=0.012,adelay=${Math.round(d.start * 1000)}:all=1[d${k}]`);
+    dialog.push(`[d${k}]`);
+  }
   if (tl.voiceover) {
     const v = tl.voiceover;
     const k = countInputs(inputs);

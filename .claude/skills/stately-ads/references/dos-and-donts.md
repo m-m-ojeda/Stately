@@ -12,12 +12,12 @@ The common thread: **type and layout that aren't ours, bad or generic imagery, t
 
 ## DON'T
 
-- Use the old gold serif logo, the black-and-gold box, or any logo lockup not in `assets/logos/`.
+- Use the old gold serif logo, the black-and-gold box, or any logo lockup not in `assets/logos/`. Creator unboxing footage can still contain the old box: check every unboxing clip and use only the green-box ranges.
 - Use fonts other than HK Grotesk and IvyOra Display (no Montserrat, Bodoni-style display serifs, Impact-style display caps, TikTok's default font).
 - Use gold, mustard, beige-gold or any color outside the palette for graphics or type.
 - Make discount stickers, starbursts, price badges or "SALE" graphics.
 - Show stock-photo product piles, catalog cutouts or busy textured backgrounds (marble, gradients).
-- **AI shots:** golden-hour lighting; people smiling with teeth showing.
+- **AI shots:** golden-hour lighting; people smiling with teeth showing. (This is AI-only: real talent may smile naturally.)
 - Show unrealistic male models, flexing/baller luxury, hustle-bro or "alpha" tone.
 - In **Branded** mode: all caps (except eyebrows), bold/black weights, colored type, tight letter spacing.
 - Put text outside the safe zone, over faces or over busy patterns.

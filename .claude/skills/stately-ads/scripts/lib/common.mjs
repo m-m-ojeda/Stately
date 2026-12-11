@@ -48,9 +48,13 @@ export function probe(file) {
   const v = j.streams.find((s) => s.codec_type === 'video');
   const a = j.streams.find((s) => s.codec_type === 'audio');
   const [num, den] = (v?.r_frame_rate || '0/1').split('/').map(Number);
+  // Phone footage is often stored landscape with a rotation flag. FFmpeg auto-rotates on decode,
+  // so report the size as displayed (swap width/height for ±90°).
+  const rot = Number(v?.side_data_list?.find((d) => d.rotation !== undefined)?.rotation ?? v?.tags?.rotate ?? 0);
+  const quarter = Math.abs(rot) % 180 === 90;
   const info = {
     duration: Number(j.format.duration) || 0,
-    width: v?.width, height: v?.height,
+    width: quarter ? v?.height : v?.width, height: quarter ? v?.width : v?.height, rotation: rot,
     fps: den ? num / den : 0,
     vcodec: v?.codec_name, pixFmt: v?.pix_fmt,
     hasAudio: !!a, acodec: a?.codec_name, sampleRate: Number(a?.sample_rate) || 0, channels: a?.channels || 0,
@@ -121,6 +125,29 @@ export function loadTimeline(file) {
   }
   tl.bodyDuration = t;
   tl.bodyFrames = Math.round(t * FPS);
+
+  // Dialogue: on-camera audio cut independently of the picture, so B-roll can cover it.
+  // Segments play back to back from program 0 unless a segment gives its own "start".
+  tl.dialogue = tl.dialogue || [];
+  let dt = 0;
+  for (const [i, d] of tl.dialogue.entries()) {
+    d.id = d.id || `d${i + 1}`;
+    d.abs = res(d.src);
+    if (!d.src || !fs.existsSync(d.abs)) { errors.push(`Dialogue ${d.id}: file not found: ${d.src}`); continue; }
+    d.info = probe(d.abs);
+    if (!d.info.hasAudio) { errors.push(`Dialogue ${d.id}: ${d.src} has no audio.`); continue; }
+    d.in = Number(d.in ?? 0);
+    d.out = Number(d.out ?? d.info.duration);
+    if (d.out > d.info.duration + 0.05) errors.push(`Dialogue ${d.id}: out (${d.out}s) is past the end of ${d.src}.`);
+    d.frames = Math.max(1, Math.round((d.out - d.in) * FPS));
+    d.dur = d.frames / FPS;
+    d.startFrame = Math.round((d.start != null ? Number(d.start) : dt) * FPS);
+    d.start = d.startFrame / FPS;
+    dt = d.start + d.dur;
+    d.gainDb = Number(d.gainDb ?? 0);
+  }
+  if (dt > tl.bodyDuration + 0.05) errors.push(`Dialogue runs ${round3(dt)}s but the clips only ${round3(tl.bodyDuration)}s; it would play over the endcard.`);
+  tl.dialogueDuration = dt;
 
   // Endcard
   if (tl.endcard === null || tl.endcard === false) {

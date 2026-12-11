@@ -28,6 +28,22 @@ Warm, natural and real. Men who look like customers (35–60 mostly, mixed ethni
 - **Native:** 0.4–2 s per shot. Cut on movement (a step, a jacket flip, a turn). Jump cuts are fine in talking heads.
 - **Branded:** 1.5–3 s per shot. Let product and detail shots breathe. Hold the final hero shot about 2 s before the endcard.
 - Show the box or product within the first 40% of the runtime.
+
+### Talking head + B-roll (Native narrative)
+
+The creator tells the story to camera; B-roll covers the speech and shows what he says. Recipe from J520 (approved after one round of notes):
+- **Hook on the A-roll.** The face and the first line carry the first 3–6 s.
+- **The brand line gets the brand.** When he says "Stately" or "this company", cut to the brand: the site or quiz on his phone, the box, the wordmark.
+- **From the product reveal on, cut fast:** 0.7–1.2 s per B-roll shot, every cut on a music accent (`build-cut.mjs` does this). One 2 s shot per sentence felt slow; the client asked for double the shots.
+- **Show, then show again:** box opening → items held to camera → clothes on the bed → him wearing the outfits. Several angles of each, not one long take.
+- **The CTA line goes back to camera** with no B-roll, so the ask comes from him.
+
+## Picking B-roll moments
+
+- **Outfit shots: posing, not talking.** Pick moments where he shows the outfit off to camera: arms out, a turn, a leg lift to show the shoes, a thumbs up, a proud smile. Skip the frames where he explains the clothes.
+- **Audio can't find these moments.** B-roll clips often record no usable sound (J520's outfit clips read as silence while he was talking), so silence detection is not proof. Look: `contact-sheet.mjs <clip> --count 18 --cols 9` for a dense sheet, then check the first and last frame of each chosen cut with `--at`.
+- **Check the packaging.** Unboxing clips can show the old black-and-gold box (J520's `BoxOpen` showed it for its first ~20 s). Note the clean ranges on the contact sheet and stay inside them.
+- **Items to camera** (holding up the sweater, belt, blazer) are fine even if he's mid-sentence, because B-roll is silent. Keep them short and prefer frames where his mouth is closed.
 - No transitions beyond hard cuts, match cuts and motivated movement cuts. No spins, glitches, zooms-through or wipes.
 
 ## Light and color
@@ -40,7 +56,8 @@ Warm, natural and real. Men who look like customers (35–60 mostly, mixed ethni
 ## Talent and expression
 
 - Real-looking men. No fitness-model physiques, no "male model" posing.
-- **AI-generated people never smile with teeth showing.** Use a relaxed closed-mouth smile, a smirk or a neutral confident look. Real creators in UGC footage may smile naturally.
+- **AI-generated people never smile with teeth showing.** Use a relaxed closed-mouth smile, a smirk or a neutral confident look.
+- **Real footage is different:** a real creator smiling, proud of his outfit, is welcome and often the best B-roll moment. The no-smile rule applies to AI-generated shots only.
 - Women may appear as partners/dates in lifestyle scenes; the man and his outfit stay the subject.
 
 ## AI-generated footage checklist

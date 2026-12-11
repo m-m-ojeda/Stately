@@ -9,7 +9,7 @@
 //   graphics/*.mov                 each text item as ProRes 4444 with alpha, placed on V3
 //
 // Tracks: V1 clips + endcard · V2 overlays · V3 text graphics · V4 safe-zone guide (disabled)
-//         A1 clip audio · A2 voiceover · A3 music
+//         A1 clip audio + dialogue · A2 voiceover · A3 music
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -118,6 +118,14 @@ function exportFormat(fmt) {
         filters: levelFilter(c.gainDb), audioTrack: 1,
       }));
     }
+  }
+  // Dialogue segments (on-camera audio under B-roll) also go on A1, at their own program times.
+  for (const d of tl.dialogue) {
+    a1.push(clipitem({
+      name: `${d.id} ${path.basename(d.abs)}`, fileXml: fileXml(d.abs), srcDurFrames: fr(d.info.duration),
+      start: d.startFrame, end: d.startFrame + d.frames, inF: fr(d.in), outF: fr(d.in) + d.frames,
+      filters: levelFilter(d.gainDb), audioTrack: 1,
+    }));
   }
   if (tl.endcardFiles) {
     const ec = tl.endcardFiles[fmt.id];

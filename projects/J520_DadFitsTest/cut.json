@@ -1,0 +1,53 @@
+{
+  "ad": "J520_DadFitsTest",
+  "version": "V02",
+  "mode": "native",
+  "persona": "the-executive",
+  "formats": ["4x5"],
+  "endcard": "default",
+  "music": { "src": "music/Yestalgia - Chasing Dreams.mp3", "in": 54.76, "gainDb": -14, "fadeOut": 2.0, "duck": true },
+  "aroll": { "framing": { "4x5": { "y": 0.08 } } },
+  "dialogue": [
+    { "id": "d1", "src": "footage/Hook2.mp4", "in": 28.85, "out": 32.33, "line": "People decide what you're worth in the first three seconds." },
+    { "id": "d2", "src": "footage/Hook2.mp4", "in": 33.20, "out": 35.40, "line": "Your clothing does the talking before you do." },
+    { "id": "d3", "src": "footage/Body3.mp4", "in": 13.80, "out": 15.98, "line": "And I get it. Nobody has time to shop." },
+    { "id": "d4", "src": "footage/Body3.mp4", "in": 16.95, "out": 20.10, "line": "But it's 2026. There are styling services for this." },
+    { "id": "d5", "src": "footage/Body3.mp4", "in": 21.20, "out": 23.32, "line": "Check out this company called Stately." },
+    { "id": "d6", "src": "footage/Body3.mp4", "in": 24.10, "out": 30.15, "line": "You do a three-minute quiz and they literally hook you up with a stylist who sends you outfits to wear" },
+    { "id": "d7", "src": "footage/Body3.mp4", "in": 30.50, "out": 33.00, "line": "monthly based on dating, work, and your everyday style." },
+    { "id": "d8", "src": "footage/Body3.mp4", "in": 33.88, "out": 35.92, "line": "And whatever you don't like, you can exchange." },
+    { "id": "d9", "src": "footage/Body3.mp4", "in": 37.12, "out": 42.30, "line": "It's not hard to look great when you have an expert doing that work for you." },
+    { "id": "d10", "src": "footage/Body3.mp4", "in": 42.32, "out": 43.85, "line": "Take your style quiz today. (CTA on camera, no B-roll)" }
+  ],
+  "broll": [
+    { "label": "Stately on his phone", "from": "d5", "to": "d5.end", "shots": [
+      { "src": "footage/OverTheShoulder.mov", "in": 0.6, "framing": { "4x5": { "y": 0.5 } }, "note": "browsing statelymen.com" }
+    ] },
+    { "label": "quiz", "from": "d6", "to": "d6+2.27", "shots": [
+      { "src": "footage/StyleQuizCU.mov", "in": 7.0, "framing": { "4x5": { "y": 0.45 } }, "note": "color preferences" }
+    ] },
+    { "label": "box opens", "from": "d6+2.27", "to": "d6+4.07", "shots": [
+      { "src": "footage/BoxOpen2.mov", "in": 1.9, "framing": { "4x5": { "y": 0.45 } }, "note": "green lid lifts" },
+      { "src": "footage/BoxOpen2.mov", "in": 10.2, "framing": { "4x5": { "y": 0.45 } }, "note": "pulls the sweater out" }
+    ] },
+    { "label": "items to camera", "from": "d6+4.07", "to": "d7+2.22", "shots": [
+      { "src": "footage/BoxOpen.mov", "in": 57.6, "framing": { "4x5": { "y": 0.12 } }, "note": "sweater" },
+      { "src": "footage/BoxOpen.mov", "in": 66.4, "framing": { "4x5": { "y": 0.12 } }, "note": "pants" },
+      { "src": "footage/BoxOpen.mov", "in": 87.8, "framing": { "4x5": { "y": 0.12 } }, "note": "belt" },
+      { "src": "footage/BoxOpen.mov", "in": 98.2, "framing": { "4x5": { "y": 0.12 } }, "note": "blazer + shirt" }
+    ] },
+    { "label": "clothes on the bed", "from": "d7+2.22", "to": "d9-0.05", "shots": [
+      { "src": "footage/ClothingLaidOut.mov", "in": 2.0, "framing": { "4x5": { "y": 0.5 } }, "note": "blazer + shirt" },
+      { "src": "footage/ClothingLaidOut2.mov", "in": 11.3, "framing": { "4x5": { "y": 0.5 } }, "note": "shoes, socks, tie" },
+      { "src": "footage/ClothingLaidOut2.mov", "in": 48.6, "framing": { "4x5": { "y": 0.5 } }, "note": "pants + belt" }
+    ] },
+    { "label": "outfits, proud posing", "from": "d9-0.05", "to": "d10", "shots": [
+      { "src": "footage/FirstOutfit.mov", "in": 2.9, "framing": { "4x5": { "y": 0.15 } }, "note": "arms out, smiling" },
+      { "src": "footage/FirstOutfit.mov", "in": 11.4, "framing": { "4x5": { "y": 0.15 } }, "note": "leg up, shoes" },
+      { "src": "footage/FirstOutfit3.mov", "in": 4.9, "framing": { "4x5": { "y": 0.1 } }, "note": "thumbs up" },
+      { "src": "footage/SecondOutfit2.mov", "in": 17.6, "framing": { "4x5": { "y": 0.15 } }, "note": "blazer, arms out" },
+      { "src": "footage/Mirror5.mov", "in": 10.0, "framing": { "4x5": { "y": 0.2 } }, "note": "blue shirt, smile" },
+      { "src": "footage/SecondOutfit3.mov", "in": 10.3, "framing": { "4x5": { "y": 0.12 } }, "note": "suit + tie, smile" }
+    ] }
+  ]
+}

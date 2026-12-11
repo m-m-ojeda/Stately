@@ -1,0 +1,327 @@
+{
+  "ad": "J520_DadFitsTest",
+  "version": "V02",
+  "mode": "native",
+  "persona": "the-executive",
+  "formats": [
+    "4x5"
+  ],
+  "clips": [
+    {
+      "src": "footage/Hook2.mp4",
+      "in": 28.85,
+      "out": 32.317,
+      "framing": {
+        "4x5": {
+          "y": 0.08
+        }
+      },
+      "id": "c1"
+    },
+    {
+      "src": "footage/Hook2.mp4",
+      "in": 33.2,
+      "out": 35.4,
+      "framing": {
+        "4x5": {
+          "y": 0.08
+        }
+      },
+      "id": "c2"
+    },
+    {
+      "src": "footage/Body3.mp4",
+      "in": 13.8,
+      "out": 15.967,
+      "framing": {
+        "4x5": {
+          "y": 0.08
+        }
+      },
+      "id": "c3"
+    },
+    {
+      "src": "footage/Body3.mp4",
+      "in": 16.95,
+      "out": 20.117,
+      "framing": {
+        "4x5": {
+          "y": 0.08
+        }
+      },
+      "id": "c4"
+    },
+    {
+      "src": "footage/OverTheShoulder.mov",
+      "in": 0.6,
+      "out": 2.733,
+      "framing": {
+        "4x5": {
+          "y": 0.5
+        }
+      },
+      "id": "c5"
+    },
+    {
+      "src": "footage/StyleQuizCU.mov",
+      "in": 7,
+      "out": 9.267,
+      "framing": {
+        "4x5": {
+          "y": 0.45
+        }
+      },
+      "id": "c6"
+    },
+    {
+      "src": "footage/BoxOpen2.mov",
+      "in": 1.9,
+      "out": 2.967,
+      "framing": {
+        "4x5": {
+          "y": 0.45
+        }
+      },
+      "id": "c7"
+    },
+    {
+      "src": "footage/BoxOpen2.mov",
+      "in": 10.2,
+      "out": 10.933,
+      "framing": {
+        "4x5": {
+          "y": 0.45
+        }
+      },
+      "id": "c8"
+    },
+    {
+      "src": "footage/BoxOpen.mov",
+      "in": 57.6,
+      "out": 58.767,
+      "framing": {
+        "4x5": {
+          "y": 0.12
+        }
+      },
+      "id": "c9"
+    },
+    {
+      "src": "footage/BoxOpen.mov",
+      "in": 66.4,
+      "out": 67.5,
+      "framing": {
+        "4x5": {
+          "y": 0.12
+        }
+      },
+      "id": "c10"
+    },
+    {
+      "src": "footage/BoxOpen.mov",
+      "in": 87.8,
+      "out": 88.667,
+      "framing": {
+        "4x5": {
+          "y": 0.12
+        }
+      },
+      "id": "c11"
+    },
+    {
+      "src": "footage/BoxOpen.mov",
+      "in": 98.2,
+      "out": 99.267,
+      "framing": {
+        "4x5": {
+          "y": 0.12
+        }
+      },
+      "id": "c12"
+    },
+    {
+      "src": "footage/ClothingLaidOut.mov",
+      "in": 2,
+      "out": 2.733,
+      "framing": {
+        "4x5": {
+          "y": 0.5
+        }
+      },
+      "id": "c13"
+    },
+    {
+      "src": "footage/ClothingLaidOut2.mov",
+      "in": 11.3,
+      "out": 12.067,
+      "framing": {
+        "4x5": {
+          "y": 0.5
+        }
+      },
+      "id": "c14"
+    },
+    {
+      "src": "footage/ClothingLaidOut2.mov",
+      "in": 48.6,
+      "out": 49.367,
+      "framing": {
+        "4x5": {
+          "y": 0.5
+        }
+      },
+      "id": "c15"
+    },
+    {
+      "src": "footage/FirstOutfit.mov",
+      "in": 2.9,
+      "out": 3.633,
+      "framing": {
+        "4x5": {
+          "y": 0.15
+        }
+      },
+      "id": "c16"
+    },
+    {
+      "src": "footage/FirstOutfit.mov",
+      "in": 11.4,
+      "out": 12.467,
+      "framing": {
+        "4x5": {
+          "y": 0.15
+        }
+      },
+      "id": "c17"
+    },
+    {
+      "src": "footage/FirstOutfit3.mov",
+      "in": 4.9,
+      "out": 5.667,
+      "framing": {
+        "4x5": {
+          "y": 0.1
+        }
+      },
+      "id": "c18"
+    },
+    {
+      "src": "footage/SecondOutfit2.mov",
+      "in": 17.6,
+      "out": 18.333,
+      "framing": {
+        "4x5": {
+          "y": 0.15
+        }
+      },
+      "id": "c19"
+    },
+    {
+      "src": "footage/Mirror5.mov",
+      "in": 10,
+      "out": 11.167,
+      "framing": {
+        "4x5": {
+          "y": 0.2
+        }
+      },
+      "id": "c20"
+    },
+    {
+      "src": "footage/SecondOutfit3.mov",
+      "in": 10.3,
+      "out": 11.067,
+      "framing": {
+        "4x5": {
+          "y": 0.12
+        }
+      },
+      "id": "c21"
+    },
+    {
+      "src": "footage/Body3.mp4",
+      "in": 42.353,
+      "out": 43.853,
+      "framing": {
+        "4x5": {
+          "y": 0.08
+        }
+      },
+      "id": "c22"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "d1",
+      "src": "footage/Hook2.mp4",
+      "in": 28.85,
+      "out": 32.33
+    },
+    {
+      "id": "d2",
+      "src": "footage/Hook2.mp4",
+      "in": 33.2,
+      "out": 35.4
+    },
+    {
+      "id": "d3",
+      "src": "footage/Body3.mp4",
+      "in": 13.8,
+      "out": 15.98
+    },
+    {
+      "id": "d4",
+      "src": "footage/Body3.mp4",
+      "in": 16.95,
+      "out": 20.1
+    },
+    {
+      "id": "d5",
+      "src": "footage/Body3.mp4",
+      "in": 21.2,
+      "out": 23.32
+    },
+    {
+      "id": "d6",
+      "src": "footage/Body3.mp4",
+      "in": 24.1,
+      "out": 30.15
+    },
+    {
+      "id": "d7",
+      "src": "footage/Body3.mp4",
+      "in": 30.5,
+      "out": 33
+    },
+    {
+      "id": "d8",
+      "src": "footage/Body3.mp4",
+      "in": 33.88,
+      "out": 35.92
+    },
+    {
+      "id": "d9",
+      "src": "footage/Body3.mp4",
+      "in": 37.12,
+      "out": 42.3
+    },
+    {
+      "id": "d10",
+      "src": "footage/Body3.mp4",
+      "in": 42.32,
+      "out": 43.85
+    }
+  ],
+  "text": [],
+  "overlays": [],
+  "music": {
+    "src": "music/Yestalgia - Chasing Dreams.mp3",
+    "in": 54.76,
+    "gainDb": -14,
+    "fadeIn": 0,
+    "fadeOut": 2,
+    "duck": true
+  },
+  "endcard": "default",
+  "loudness": -14
+}

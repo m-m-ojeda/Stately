@@ -10,6 +10,7 @@ One file per ad at `projects/<ad>/timeline.json`. It is the single source of tru
   "persona": "the-casualist",
   "formats": ["9x16", "4x5"],
   "clips": [ ... ],
+  "dialogue": [ ... ],
   "text": [ ... ],
   "overlays": [ ... ],
   "music": { ... },
@@ -27,7 +28,7 @@ One file per ad at `projects/<ad>/timeline.json`. It is the single source of tru
 | `version` | no | Default `V01`. Bump it for every round of changes sent to the client |
 | `mode` | yes | `"native"` or `"branded"`. Text styles must match (`native-*` / `brand-*`) |
 | `persona` | no | `the-executive`, `the-dating-dude`, `the-effort-minimizer`, `the-perfect-fit-finder`, `the-casualist` (for the record) |
-| `formats` | no | Default both |
+| `formats` | no | Default both. Set `["4x5"]` (or `["9x16"]`) to iterate on one format until the client approves the cut, then remove it to render both |
 | `endcard` | no | `"default"` (stock endcard), `{"9x16": "path", "4x5": "path"}` for an attached one, or `null` for none (QA warns) |
 | `loudness` | no | Target LUFS, default −14 |
 
@@ -47,6 +48,63 @@ One file per ad at `projects/<ad>/timeline.json`. It is the single source of tru
 | `framing` | Cover-crop focus point. `x`, `y` from 0 (left/top) to 1 (right/bottom), default 0.5. `zoom` ≥ 1 punches in. Per-format overrides go under `"9x16"` / `"4x5"` |
 
 Clips play back to back; the program time of each clip is the sum of the ones before. To place a shot at an exact time, adjust the earlier clips' durations. There are no transitions: hard cuts only (see `shots-and-visual-style.md`).
+
+## `dialogue` (on-camera audio with B-roll over it)
+
+Use this when someone talks to camera and B-roll covers parts of what they say. The talking-head audio is cut here, separate from the picture, and the picture clips all get `"audio": false`.
+
+```json
+"dialogue": [
+  { "id": "d1", "src": "footage/Hook2.mp4", "in": 28.85, "out": 32.33 },
+  { "id": "d2", "src": "footage/Body3.mp4", "in": 13.80, "out": 15.98, "gainDb": 0 }
+]
+```
+
+- Segments play back to back from program 0. A segment can set its own `start` (program time) instead.
+- **Lip sync:** while a talking-head clip is on screen, its `in` must match the dialogue's source time at that moment. Source time = `d.in + (program time − d.start)`.
+- B-roll cuts are free. Put them on music accents (`scripts/beats.mjs`) rather than on word boundaries.
+- The dialogue must end before the endcard.
+- In the Premiere XML, the dialogue segments go on A1 at their program times.
+
+## `cut.json` (talking head + B-roll, built by `build-cut.mjs`)
+
+For the usual Native narrative (a creator to camera, B-roll over parts of it), don't write `clips` by hand. Write `projects/<ad>/cut.json` and run:
+
+```bash
+node .claude/skills/stately-ads/scripts/build-cut.mjs projects/<ad>/cut.json [--dry]
+```
+
+It writes `timeline.json`: dialogue back to back; A-roll in lip sync wherever no B-roll covers it; each B-roll section split evenly into its shots, with every cut moved to the nearest music accent (±0.25 s inside a section, ±0.2 s at its edges). With `"music": { "in": "auto" }` it first picks the music in-point that lines the accents up with the cuts. `--dry` prints the cut list without writing. `projects/J520_DadFitsTest/cut.json` is a full example.
+
+```json
+{
+  "ad": "J520_DadFitsTest", "version": "V02", "mode": "native", "persona": "the-executive",
+  "formats": ["4x5"],
+  "music": { "src": "music/Track.mp3", "in": "auto", "gainDb": -14, "fadeOut": 2.0, "duck": true },
+  "aroll": { "framing": { "4x5": { "y": 0.08 } } },
+  "dialogue": [
+    { "id": "d1", "src": "footage/Hook2.mp4", "in": 28.85, "out": 32.33, "line": "People decide what you're worth…" },
+    { "id": "d5", "src": "footage/Body3.mp4", "in": 21.20, "out": 23.32, "line": "Check out this company called Stately." }
+  ],
+  "broll": [
+    { "label": "Stately on his phone", "from": "d5", "to": "d5.end", "shots": [
+      { "src": "footage/OverTheShoulder.mov", "in": 0.6, "framing": { "4x5": { "y": 0.5 } }, "note": "statelymen.com" }
+    ] }
+  ]
+}
+```
+
+| Field | Notes |
+|---|---|
+| `dialogue[]` | As in `dialogue` above, plus an optional `line` (the words, for the reader) and per-segment `framing` for its A-roll |
+| `aroll.framing` | Default framing for the talking-head picture |
+| `broll[].from`, `to` | A program time in seconds, or a dialogue anchor: `"d5"` (start of d5), `"d5.end"`, `"d5+0.8"`, `"d9.end-0.3"`. Anchors survive changes to earlier segments |
+| `broll[].shots[]` | `src`, `in` (the source moment to show), optional `framing` and `note`. Each shot's length comes from the split; its `out` is computed |
+| `music.in` | Seconds, or `"auto"`. Once the client approves a cut, write the chosen number in so later rounds keep the same music |
+| `snap` | Optional: `{ "window": 0.25, "edgeWindow": 0.2, "minStrength": 0.3 }` |
+| `text`, `overlays`, `voiceover`, `endcard`, `loudness` | Copied to the timeline as is |
+
+Shots shorter than 0.4 s are refused: use fewer shots or a longer section. Change `cut.json` and rebuild; don't edit the generated `timeline.json` by hand, or the next build overwrites it.
 
 ## `text`
 
@@ -89,6 +147,9 @@ Full-frame ProRes 4444 `.mov` or PNG with transparency, one per format (or one `
 node .claude/skills/stately-ads/scripts/render.mjs projects/<ad>/timeline.json [--format 9x16] [--draft]
 node .claude/skills/stately-ads/scripts/qa.mjs projects/<ad>/timeline.json
 node .claude/skills/stately-ads/scripts/export-premiere.mjs projects/<ad>/timeline.json
-node .claude/skills/stately-ads/scripts/contact-sheet.mjs <video> [--safe 9x16] [--at 1,2.5,4]
+node .claude/skills/stately-ads/scripts/contact-sheet.mjs <video> [--safe 9x16] [--at 1,2.5,4] [--count 18 --cols 9]
+node .claude/skills/stately-ads/scripts/build-cut.mjs projects/<ad>/cut.json [--dry]
+node .claude/skills/stately-ads/scripts/beats.mjs music/<track>
+node .claude/skills/stately-ads/scripts/transcribe.mjs footage/<take>.mp4 ...
 ```
 Use `--draft` while iterating. Render the final without it.

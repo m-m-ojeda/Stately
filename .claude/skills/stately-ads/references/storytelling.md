@@ -57,6 +57,9 @@ Branded. Hook headline + sub ("For Your 9-5pm / And Your 5-9pm") → split scree
 ### 7. Listicle / education (top performer: Stately Ad 3; J480)
 Creator to camera, energetic. Title card → numbered sections (`native-title`) → hold items to camera → wear them → "Try Stately for yourself." Long (45–65 s) but each section is its own mini hook. Phrase captions throughout.
 
+### 8. Talking-head story with B-roll (J520)
+Native. The creator talks to camera (car, couch, kitchen) and tells the whole story: hook line → the problem → "check out Stately" → quiz → box → wearing it → "Take your style quiz today." His voice runs the whole ad; B-roll covers it from the brand mention on: the site or quiz on his phone, the box opening, items to camera, clothes on the bed, then him posing in each outfit. Fast B-roll (0.7–1.2 s) on the music after the reveal; the CTA line back on his face. Build it with `build-cut.mjs` (`timeline-spec.md`, "cut.json"). Pacing and shot picks: `shots-and-visual-style.md`.
+
 ## Writing on-screen copy
 
 - Copy, claims and offers come from the script in the brief. If the script has no on-screen text, derive it from the voiceover, not from your own ideas. For brand voice and to fact-check claims, see `website.md`.

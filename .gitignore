@@ -17,3 +17,6 @@ Thumbs.db
 .DS_Store
 *.prproj.lock
 Adobe Premiere Pro Auto-Save/
+
+# Local tools (whisper models etc.)
+.claude/skills/stately-ads/tools/
