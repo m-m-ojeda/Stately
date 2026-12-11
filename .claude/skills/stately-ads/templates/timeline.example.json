@@ -1,0 +1,18 @@
+{
+  "ad": "{{AD}}",
+  "version": "V01",
+  "mode": "native",
+  "persona": "the-casualist",
+  "formats": ["9x16", "4x5"],
+  "clips": [
+    { "id": "c1", "src": "footage/before_coffee.mp4", "in": 0.0, "out": 1.6, "audio": false },
+    { "id": "c2", "src": "footage/after_coffee.mp4", "in": 0.4, "out": 2.0, "audio": false, "framing": { "x": 0.5, "y": 0.4, "4x5": { "y": 0.3 } } },
+    { "id": "c3", "src": "footage/box_door.mp4", "in": 1.0, "out": 2.5, "audio": false }
+  ],
+  "text": [
+    { "id": "hook", "style": "native-caption", "text": "Dad 'fits don't have to suck.", "start": 0, "end": 5.1 }
+  ],
+  "overlays": [],
+  "music": { "src": "music/track.wav", "in": 0, "gainDb": -8, "fadeIn": 0, "fadeOut": 1.5, "duck": true },
+  "endcard": "default"
+}

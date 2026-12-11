@@ -1,0 +1,19 @@
+# Per-ad media and renders (share through Air / a shared drive)
+projects/*/footage/
+projects/*/music/
+projects/*/audio/
+projects/*/exports/
+projects/*/graphics/*.mov
+
+# Large reference videos (the skill keeps contact sheets of them)
+BrandAssets/Reference Ads/*.mp4
+
+# Local Claude settings
+.claude/settings.local.json
+
+# OS / editor
+desktop.ini
+Thumbs.db
+.DS_Store
+*.prproj.lock
+Adobe Premiere Pro Auto-Save/

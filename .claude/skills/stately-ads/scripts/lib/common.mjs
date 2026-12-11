@@ -1,0 +1,213 @@
+// Shared helpers: paths, ffmpeg/ffprobe, timeline loading and validation.
+
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { FORMATS, FPS } from './formats.mjs';
+import { STYLES } from './styles.mjs';
+
+export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const ASSETS = path.join(SKILL_DIR, 'assets');
+export const FONTS_DIR = path.join(ASSETS, 'fonts');
+export const DEFAULT_ENDCARDS = {
+  '9x16': path.join(ASSETS, 'endcards', 'endcard-9x16.mp4'),
+  '4x5': path.join(ASSETS, 'endcards', 'endcard-4x5.mp4'),
+};
+export const SAFE_ZONE_PNG = {
+  '9x16': path.join(ASSETS, 'safe-zones', 'safe-zone-9x16.png'),
+  '4x5': path.join(ASSETS, 'safe-zones', 'safe-zone-4x5.png'),
+};
+
+export function run(cmd, args, { quiet = true, cwd } = {}) {
+  const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 30, cwd });
+  if (r.error) {
+    if (r.error.code === 'ENOENT') die(`"${cmd}" was not found. Install FFmpeg and make sure ffmpeg/ffprobe are on PATH.`);
+    throw r.error;
+  }
+  if (r.status !== 0) {
+    const tail = (r.stderr || '').split('\n').slice(-25).join('\n');
+    throw new Error(`${cmd} failed (exit ${r.status}):\n${tail}`);
+  }
+  if (!quiet) process.stderr.write(r.stderr || '');
+  return r;
+}
+
+// Like run(), but returns stdout as a Buffer (for raw frames).
+export function runBuffer(cmd, args, { cwd } = {}) {
+  const r = spawnSync(cmd, args, { maxBuffer: 1 << 30, cwd });
+  if (r.status !== 0) throw new Error(`${cmd} failed: ${String(r.stderr).split('\n').slice(-6).join(' ')}`);
+  return r.stdout;
+}
+
+const probeCache = new Map();
+export function probe(file) {
+  if (probeCache.has(file)) return probeCache.get(file);
+  const r = run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]);
+  const j = JSON.parse(r.stdout);
+  const v = j.streams.find((s) => s.codec_type === 'video');
+  const a = j.streams.find((s) => s.codec_type === 'audio');
+  const [num, den] = (v?.r_frame_rate || '0/1').split('/').map(Number);
+  const info = {
+    duration: Number(j.format.duration) || 0,
+    width: v?.width, height: v?.height,
+    fps: den ? num / den : 0,
+    vcodec: v?.codec_name, pixFmt: v?.pix_fmt,
+    hasAudio: !!a, acodec: a?.codec_name, sampleRate: Number(a?.sample_rate) || 0, channels: a?.channels || 0,
+    isImage: !!v && ['png', 'mjpeg', 'jpeg', 'webp', 'bmp', 'tiff'].includes(v.codec_name) && !(Number(j.format.duration) > 0.5),
+  };
+  probeCache.set(file, info);
+  return info;
+}
+
+export function die(msg) {
+  console.error(`\nERROR: ${msg}\n`);
+  process.exit(1);
+}
+
+// Escapes a path for use inside an ffmpeg filter argument (ass=..., movie=...).
+export function filterPath(p) {
+  return "'" + p.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'") + "'";
+}
+
+export const round3 = (n) => Math.round(n * 1000) / 1000;
+
+// Loads timeline.json, resolves paths and computes program times.
+// Returns { tl, dir, errors, warnings }.
+export function loadTimeline(file) {
+  const abs = path.resolve(file);
+  if (!fs.existsSync(abs)) die(`Timeline not found: ${abs}`);
+  let tl;
+  try { tl = JSON.parse(fs.readFileSync(abs, 'utf8')); } catch (e) { die(`${abs} is not valid JSON: ${e.message}`); }
+  const dir = path.dirname(abs);
+  const errors = [], warnings = [];
+  const res = (p) => (p ? path.resolve(dir, p) : p);
+
+  if (!tl.ad || !/^[A-Za-z0-9_-]+$/.test(tl.ad)) errors.push('"ad" is required and may only contain letters, digits, _ and - (e.g. "J510_DadFitsRemix").');
+  tl.version = tl.version || 'V01';
+  if (!['branded', 'native'].includes(tl.mode)) errors.push('"mode" must be "branded" or "native".');
+  tl.formats = tl.formats || ['9x16', '4x5'];
+  for (const f of tl.formats) if (!FORMATS[f]) errors.push(`Unknown format "${f}". Use "9x16" and/or "4x5".`);
+  tl.fps = FPS;
+  tl.loudness = tl.loudness ?? -14;
+
+  // Clips: sequential on the main track.
+  if (!Array.isArray(tl.clips) || tl.clips.length === 0) errors.push('"clips" must list at least one clip.');
+  let t = 0;
+  for (const [i, c] of (tl.clips || []).entries()) {
+    c.id = c.id || `c${i + 1}`;
+    c.abs = res(c.src);
+    if (!c.src || !fs.existsSync(c.abs)) { errors.push(`Clip ${c.id}: file not found: ${c.src}`); continue; }
+    const info = probe(c.abs);
+    c.info = info;
+    c.in = Number(c.in ?? 0);
+    if (info.isImage) {
+      if (c.duration == null && c.out == null) errors.push(`Clip ${c.id}: still images need "duration".`);
+      c.dur = Number(c.duration ?? (c.out - c.in));
+    } else {
+      c.out = Number(c.out ?? info.duration);
+      c.dur = c.out - c.in;
+      if (c.out > info.duration + 0.05) errors.push(`Clip ${c.id}: out (${c.out}s) is past the end of ${c.src} (${round3(info.duration)}s).`);
+    }
+    if (!(c.dur > 0)) errors.push(`Clip ${c.id}: duration must be > 0 (in ${c.in}, out ${c.out}).`);
+    // Snap to whole frames so every format and the Premiere XML agree.
+    c.frames = Math.max(1, Math.round(c.dur * FPS));
+    c.dur = c.frames / FPS;
+    c.startFrame = Math.round(t * FPS);
+    c.start = c.startFrame / FPS;
+    t = c.start + c.dur;
+    c.audio = !!c.audio && info.hasAudio;
+    c.gainDb = Number(c.gainDb ?? 0);
+  }
+  tl.bodyDuration = t;
+  tl.bodyFrames = Math.round(t * FPS);
+
+  // Endcard
+  if (tl.endcard === null || tl.endcard === false) {
+    tl.endcardFiles = null;
+    warnings.push('No endcard. Every Stately ad should end on the endcard unless the brief says otherwise.');
+  } else {
+    const ec = tl.endcard && tl.endcard !== 'default' ? tl.endcard : DEFAULT_ENDCARDS;
+    tl.endcardFiles = {};
+    for (const f of tl.formats) {
+      const p = ec === DEFAULT_ENDCARDS ? ec[f] : res(ec[f]);
+      if (!p || !fs.existsSync(p)) { errors.push(`Endcard for ${f} not found: ${p}`); continue; }
+      tl.endcardFiles[f] = p;
+    }
+  }
+  const ecDurs = tl.endcardFiles ? Object.values(tl.endcardFiles).map((p) => probe(p).duration) : [0];
+  tl.endcardFrames = Math.round(Math.max(...ecDurs) * FPS);
+  tl.totalFrames = tl.bodyFrames + tl.endcardFrames;
+  tl.totalDuration = tl.totalFrames / FPS;
+
+  // Text
+  tl.text = tl.text || [];
+  for (const [i, x] of tl.text.entries()) {
+    x.id = x.id || `t${i + 1}`;
+    if (!STYLES[x.style]) { errors.push(`Text ${x.id}: unknown style "${x.style}".`); continue; }
+    if (typeof x.text !== 'string' || !x.text.trim()) errors.push(`Text ${x.id}: "text" is empty.`);
+    x.start = Number(x.start); x.end = Number(x.end);
+    if (!(x.end > x.start)) errors.push(`Text ${x.id}: end must be after start.`);
+  }
+
+  // Overlays (pre-rendered ProRes 4444 / PNG graphics with alpha, full-frame per format)
+  tl.overlays = tl.overlays || [];
+  for (const [i, o] of tl.overlays.entries()) {
+    o.id = o.id || `o${i + 1}`;
+    o.files = {};
+    for (const f of tl.formats) {
+      const src = typeof o.src === 'string' ? o.src : o.src?.[f];
+      const p = res(src);
+      if (!p || !fs.existsSync(p)) { errors.push(`Overlay ${o.id}: file for ${f} not found: ${src}`); continue; }
+      o.files[f] = p;
+    }
+    o.start = Number(o.start); o.end = Number(o.end);
+    if (!(o.end > o.start)) errors.push(`Overlay ${o.id}: end must be after start.`);
+  }
+
+  // Music / voiceover
+  for (const key of ['music', 'voiceover']) {
+    const a = tl[key];
+    if (!a) continue;
+    a.abs = res(a.src);
+    if (!a.src || !fs.existsSync(a.abs)) { errors.push(`${key}: file not found: ${a.src}`); continue; }
+    a.info = probe(a.abs);
+    a.in = Number(a.in ?? 0);
+    a.start = Number(a.start ?? 0);
+    a.gainDb = Number(a.gainDb ?? (key === 'music' ? -8 : 0));
+  }
+  if (tl.music) {
+    tl.music.fadeIn = Number(tl.music.fadeIn ?? 0);
+    tl.music.fadeOut = Number(tl.music.fadeOut ?? 1.5);
+    tl.music.duck = tl.music.duck ?? true;
+  } else {
+    warnings.push('No music. Most Stately ads carry an Artlist track.');
+  }
+
+  return { tl, dir, errors, warnings, file: abs };
+}
+
+export function exportsDir(dir) {
+  const d = path.join(dir, 'exports');
+  fs.mkdirSync(d, { recursive: true });
+  return d;
+}
+
+export const outName = (tl, fmt) => `${tl.ad}_${tl.version}_${fmt}`;
+
+export function requireValid({ errors, warnings }) {
+  for (const w of warnings) console.warn(`WARN  ${w}`);
+  if (errors.length) die(`timeline.json has ${errors.length} problem(s):\n  - ${errors.join('\n  - ')}`);
+}
+
+// Cover-fit crop for one clip in one format. Returns scaled size and crop offset.
+export function framingFor(clip, fmt) {
+  const base = clip.framing || {};
+  const f = { x: 0.5, y: 0.5, zoom: 1, ...base, ...(base[fmt.id] || {}) };
+  const sw = clip.info.width, sh = clip.info.height;
+  const s = Math.max(fmt.width / sw, fmt.height / sh) * Math.max(1, f.zoom);
+  const w = Math.ceil((sw * s) / 2) * 2, h = Math.ceil((sh * s) / 2) * 2;
+  const cx = Math.round((w - fmt.width) * Math.min(1, Math.max(0, f.x)));
+  const cy = Math.round((h - fmt.height) * Math.min(1, Math.max(0, f.y)));
+  return { w, h, cx, cy, scale: s, focus: f };
+}
