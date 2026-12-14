@@ -20,3 +20,7 @@ Adobe Premiere Pro Auto-Save/
 
 # Local tools (whisper models etc.)
 .claude/skills/stately-ads/tools/
+
+# Rendered photo animations (rebuild with photo-motion.mjs)
+projects/*/graphics/*.mp4
+projects/*/graphics/.work/

@@ -16,7 +16,7 @@ Output in `projects/<ad>/exports/premiere/`:
 | Track | Content |
 |---|---|
 | V1 | Clips in order (original files, trimmed, scaled and positioned like the render) + endcard |
-| V2 | HyperFrames/graphic overlays |
+| V2 | HyperFrames/graphic overlays (full-frame photo animations are clips, on V1) |
 | V3 | Text graphics (one clip per text item) |
 | V4 | Safe-zone guide, **disabled**. Enable it to check framing and keep it disabled for export |
 | A1 | Clip audio (where `audio: true`) and the `dialogue` segments, with gain |
@@ -29,7 +29,7 @@ Output in `projects/<ad>/exports/premiere/`:
 | Carries over | Does not carry over (finish in Premiere) |
 |---|---|
 | Cuts, order, in/out points | Music ducking (sidechain). Add keyframes or use Essential Sound > Ducking |
-| Scale and position of each clip (cover crop) | Music fade in/out. Add an audio transition |
+| Scale and position of each clip (cover crop), and photo zooms/pans as keyframes | Music fade in/out. Add an audio transition |
 | Clip, VO and music gain | Loudness normalization. Use Loudness Radar or Match Loudness to −14 LUFS |
 | Text timing and look, as graphics | Editable text. The `.mov` graphics are flattened; retype in Essential Graphics or import the SRT if copy must change |
 | Endcard | IvyOra swashes (also not in the render) |

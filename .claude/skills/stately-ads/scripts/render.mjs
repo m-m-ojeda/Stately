@@ -10,7 +10,7 @@ import path from 'node:path';
 import { FORMATS } from './lib/formats.mjs';
 import { buildAss } from './lib/styles.mjs';
 import {
-  SKILL_DIR, FONTS_DIR, run, die, filterPath, loadTimeline, requireValid, exportsDir, outName, framingFor, round3,
+  SKILL_DIR, FONTS_DIR, run, die, filterPath, loadTimeline, requireValid, exportsDir, outName, framingFor, motionFor, round3,
 } from './lib/common.mjs';
 
 const args = process.argv.slice(2);
@@ -114,6 +114,24 @@ function countInputs(inputs) {
 }
 
 // ---------------------------------------------------------------- video
+// Zoom/pan on a still. The moving crop is read from a copy of the image at 2x the output density and then scaled
+// down, so the move is smooth to a fraction of a pixel (FFmpeg's zoompan snaps to whole pixels and shakes).
+function stillMotion(mo, info, frames, W, H) {
+  const SS = 2, even = (n) => Math.ceil(n / 2) * 2;
+  const bw = even(info.width * mo.cover * SS), bh = even(info.height * mo.cover * SS);
+  const n = Math.max(1, frames - 1);
+  const p = `min((in-1)/${n},1)`; // perspective counts input frames from 1
+  const e = mo.ease === 'in-out' ? `(${p})*(${p})*(3-2*(${p}))` : mo.ease === 'out' ? `(1-(1-${p})*(1-${p}))` : p;
+  const mix = (k) => `(${mo.from[k]}+${mo.to[k] - mo.from[k]}*(${e}))`;
+  const cw = `${W * SS}/${mix('zoom')}`, ch = `${H * SS}/${mix('zoom')}`;
+  const left = `(W-${cw})*${mix('x')}`, top = `(H-${ch})*${mix('y')}`;
+  const right = `${left}+${cw}`, bottom = `${top}+${ch}`;
+  const q = (s) => `'${s}'`;
+  return `fps=${tl.fps},scale=${bw}:${bh}:flags=lanczos,format=yuv444p,`
+    + `perspective=x0=${q(left)}:y0=${q(top)}:x1=${q(right)}:y1=${q(top)}:x2=${q(left)}:y2=${q(bottom)}:x3=${q(right)}:y3=${q(bottom)}:interpolation=cubic:sense=source:eval=frame,`
+    + `scale=${W}:${H}:flags=lanczos`;
+}
+
 function renderFormat(fmt, mix) {
   const W = fmt.width, H = fmt.height, fps = tl.fps;
   const inputs = [];
@@ -122,8 +140,15 @@ function renderFormat(fmt, mix) {
 
   for (const c of tl.clips) {
     const k = countInputs(inputs);
-    if (c.info.isImage) inputs.push('-loop', '1', '-framerate', String(fps), '-t', String(c.dur + 0.5), '-i', c.abs);
-    else inputs.push('-ss', String(c.in), '-t', String(c.dur + 0.2), '-i', c.abs);
+    const { abs, info } = c.files[fmt.id];
+    if (info.isImage) inputs.push('-loop', '1', '-framerate', String(fps), '-t', String(c.dur + 0.5), '-i', abs);
+    else inputs.push('-ss', String(c.in), '-t', String(c.dur + 0.2), '-i', abs);
+    const mo = motionFor(c, fmt);
+    if (mo) {
+      chains.push(`[${k}:v]${stillMotion(mo, info, c.frames, W, H)},setsar=1,format=yuv420p,trim=end_frame=${c.frames},setpts=PTS-STARTPTS[v${k}]`);
+      segs.push(`[v${k}]`);
+      continue;
+    }
     const fr = framingFor(c, fmt);
     chains.push(`[${k}:v]fps=${fps},scale=${fr.w}:${fr.h}:flags=lanczos,crop=${W}:${H}:${fr.cx}:${fr.cy},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=1,trim=end_frame=${c.frames},setpts=PTS-STARTPTS[v${k}]`);
     segs.push(`[v${k}]`);

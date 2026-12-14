@@ -11,7 +11,7 @@ import { FORMATS, isSafe } from './lib/formats.mjs';
 import { buildAss, getStyle, textLines } from './lib/styles.mjs';
 import { contactSheet } from './lib/sheet.mjs';
 import {
-  FONTS_DIR, run, runBuffer, probe, die, filterPath, loadTimeline, exportsDir, outName, framingFor, round3,
+  FONTS_DIR, run, runBuffer, probe, die, filterPath, loadTimeline, exportsDir, outName, framingFor, motionFor, round3,
 } from './lib/common.mjs';
 
 const args = process.argv.slice(2);
@@ -48,8 +48,8 @@ function checkTimeline() {
   for (const c of tl.clips) {
     if (c.dur < 0.3) warn('clips', `Clip ${c.id} is ${round3(c.dur)} s, which may read as a flash frame.`);
     for (const f of tl.formats) {
-      const fr = framingFor(c, FORMATS[f]);
-      if (fr.scale > 1.25) warn('clips', `Clip ${c.id} is upscaled ${fr.scale.toFixed(2)}x in ${f} (source ${c.info.width}x${c.info.height}). It may look soft; prefer a higher-resolution source.`);
+      const scale = motionFor(c, FORMATS[f])?.maxScale ?? framingFor(c, FORMATS[f]).scale;
+      if (scale > 1.25) warn('clips', `Clip ${c.id} is upscaled ${scale.toFixed(2)}x in ${f} (source ${c.files[f].info.width}x${c.files[f].info.height}). It may look soft; prefer a higher-resolution source.`);
     }
   }
 

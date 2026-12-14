@@ -33,6 +33,7 @@ const rel = (p) => path.resolve(dir, p);
 const FPS = 30;
 const fr = (t) => Math.round(t * FPS) / FPS;
 const r3 = (n) => Math.round(n * 1000) / 1000;
+const isStill = (f) => /\.(jpe?g|png|webp)$/i.test(f);
 const MIN_ACCENT = cut.snap?.minStrength ?? 0.3;
 const WIN_INNER = cut.snap?.window ?? 0.25;   // how far an inner B-roll cut may move to reach an accent
 const WIN_EDGE = cut.snap?.edgeWindow ?? 0.2; // same for the cuts in and out of a B-roll section
@@ -64,7 +65,14 @@ const sections = (cut.broll ?? []).map((s, i) => {
   const from = at(s.from, `broll[${i}].from`), to = at(s.to, `broll[${i}].to`);
   if (!(to > from)) die(`broll[${i}]: "to" must come after "from" (${from.toFixed(2)} → ${to.toFixed(2)}).`);
   if (!s.shots?.length) die(`broll[${i}] has no shots.`);
-  s.shots.forEach((sh, k) => { if (!sh.src || sh.in === undefined) die(`broll[${i}].shots[${k}] needs src and in.`); if (!fs.existsSync(rel(sh.src))) die(`broll[${i}].shots[${k}]: ${sh.src} not found.`); });
+  s.shots.forEach((sh, k) => {
+    const where = `broll[${i}].shots[${k}]`;
+    const files = typeof sh.src === 'string' ? [sh.src] : Object.values(sh.src ?? {}); // one file, or one per format
+    if (!files.length) die(`${where} needs src.`);
+    for (const f of files) if (!fs.existsSync(rel(f))) die(`${where}: ${f} not found.`);
+    sh.still = isStill(files[0]);
+    if (!sh.still && sh.in === undefined) die(`${where} needs in (the source moment to show).`);
+  });
   return { ...s, from, to, label: s.label ?? `broll ${i + 1}` };
 }).sort((a, b) => a.from - b.from);
 sections.forEach((s, i) => { if (i && s.from < sections[i - 1].to - 1e-6) die(`B-roll sections "${sections[i - 1].label}" and "${s.label}" overlap.`); if (s.to > body + 1e-6) die(`"${s.label}" ends after the dialogue (${body.toFixed(2)} s).`); });
@@ -135,7 +143,9 @@ for (const s of sections) {
   if (cuts[0] > cursor) aroll(cursor, cuts[0]);
   s.shots.forEach((sh, k) => {
     const len = cuts[k + 1] - cuts[k];
-    clips.push({ src: sh.src, in: sh.in, out: r3(sh.in + len), ...(sh.framing ? { framing: sh.framing } : {}), note: sh.note ?? s.label });
+    // Photos have no source time: they get a duration and, usually, a zoom or pan.
+    const time = sh.still ? { duration: r3(len), ...(sh.motion ? { motion: sh.motion } : {}) } : { in: sh.in, out: r3(sh.in + len) };
+    clips.push({ src: sh.src, ...time, ...(sh.framing ? { framing: sh.framing } : {}), note: sh.note ?? s.label });
   });
   report.push(`${s.label.padEnd(28)} ${cuts.map((c) => c.toFixed(2)).join(' | ')}`);
   cursor = cuts[n];
@@ -162,8 +172,9 @@ for (const k of ['ad', 'mode', 'persona']) if (!tl[k]) die(`cut.json needs "${k}
 console.log('B-roll cuts (program s):\n  ' + (report.join('\n  ') || '(none)'));
 let p = 0;
 for (const c of clips) {
-  const d = fr(c.out - c.in);
-  console.log(`${c.id.padEnd(4)} ${p.toFixed(2).padStart(6)}–${(p + d).toFixed(2).padStart(6)} ${d.toFixed(2)}s  ${path.basename(c.src).padEnd(24)} ${String(c.in).padStart(7)}  ${c.note}`);
+  const d = fr(c.duration ?? c.out - c.in);
+  const file = typeof c.src === 'string' ? c.src : Object.values(c.src)[0];
+  console.log(`${c.id.padEnd(4)} ${p.toFixed(2).padStart(6)}–${(p + d).toFixed(2).padStart(6)} ${d.toFixed(2)}s  ${path.basename(file).padEnd(24)} ${String(c.in ?? 'photo').padStart(7)}  ${c.note}`);
   p += d;
 }
 const nB = clips.filter((c) => !c.note.startsWith('A-roll')).length;

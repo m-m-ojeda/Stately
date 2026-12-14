@@ -50,7 +50,12 @@ export function probe(file) {
   const [num, den] = (v?.r_frame_rate || '0/1').split('/').map(Number);
   // Phone footage is often stored landscape with a rotation flag. FFmpeg auto-rotates on decode,
   // so report the size as displayed (swap width/height for ±90°).
-  const rot = Number(v?.side_data_list?.find((d) => d.rotation !== undefined)?.rotation ?? v?.tags?.rotate ?? 0);
+  let rot = Number(v?.side_data_list?.find((d) => d.rotation !== undefined)?.rotation ?? v?.tags?.rotate ?? 0);
+  // Phone photos carry their rotation in EXIF, which FFprobe reports on the frame. FFmpeg applies it when decoding.
+  if (!rot && v?.codec_name === 'mjpeg') {
+    const fj = JSON.parse(run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-read_intervals', '%+#1', '-show_frames', '-of', 'json', file]).stdout || '{}');
+    rot = Number(fj.frames?.[0]?.side_data_list?.find((d) => d.rotation !== undefined)?.rotation ?? 0);
+  }
   const quarter = Math.abs(rot) % 180 === 90;
   const info = {
     duration: Number(j.format.duration) || 0,
@@ -100,10 +105,20 @@ export function loadTimeline(file) {
   let t = 0;
   for (const [i, c] of (tl.clips || []).entries()) {
     c.id = c.id || `c${i + 1}`;
-    c.abs = res(c.src);
-    if (!c.src || !fs.existsSync(c.abs)) { errors.push(`Clip ${c.id}: file not found: ${c.src}`); continue; }
-    const info = probe(c.abs);
+    // src is one file, or one per format: { "9x16": ..., "4x5": ... } (photo animations are made per format).
+    c.files = {};
+    for (const f of tl.formats) {
+      const src = typeof c.src === 'string' ? c.src : c.src?.[f];
+      const abs = res(src);
+      if (!src || !fs.existsSync(abs)) { errors.push(`Clip ${c.id}: file for ${f} not found: ${src}`); continue; }
+      c.files[f] = { abs, info: probe(abs) };
+    }
+    const first = c.files[tl.formats[0]];
+    if (!first || Object.keys(c.files).length < tl.formats.length) continue;
+    c.abs = first.abs;
+    const info = first.info;
     c.info = info;
+    const shortest = Math.min(...Object.values(c.files).map((x) => x.info.duration || Infinity));
     c.in = Number(c.in ?? 0);
     if (info.isImage) {
       if (c.duration == null && c.out == null) errors.push(`Clip ${c.id}: still images need "duration".`);
@@ -111,7 +126,7 @@ export function loadTimeline(file) {
     } else {
       c.out = Number(c.out ?? info.duration);
       c.dur = c.out - c.in;
-      if (c.out > info.duration + 0.05) errors.push(`Clip ${c.id}: out (${c.out}s) is past the end of ${c.src} (${round3(info.duration)}s).`);
+      if (c.out > shortest + 0.05) errors.push(`Clip ${c.id}: out (${c.out}s) is past the end of ${path.basename(c.abs)} (${round3(shortest)}s).`);
     }
     if (!(c.dur > 0)) errors.push(`Clip ${c.id}: duration must be > 0 (in ${c.in}, out ${c.out}).`);
     // Snap to whole frames so every format and the Premiere XML agree.
@@ -120,6 +135,13 @@ export function loadTimeline(file) {
     c.startFrame = Math.round(t * FPS);
     c.start = c.startFrame / FPS;
     t = c.start + c.dur;
+    if (c.motion) {
+      if (!info.isImage) errors.push(`Clip ${c.id}: "motion" is for still images only.`);
+      const m = typeof c.motion === 'string' ? { type: c.motion } : c.motion;
+      if (!(m.from && m.to) && !MOTIONS.includes(m.type)) errors.push(`Clip ${c.id}: unknown motion "${m.type}". Use ${MOTIONS.join(', ')}, or give "from" and "to".`);
+      if (m.ease && !['linear', 'in-out', 'out'].includes(m.ease)) errors.push(`Clip ${c.id}: motion ease must be linear, in-out or out.`);
+      c.motion = m;
+    }
     c.audio = !!c.audio && info.hasAudio;
     c.gainDb = Number(c.gainDb ?? 0);
   }
@@ -231,10 +253,54 @@ export function requireValid({ errors, warnings }) {
 export function framingFor(clip, fmt) {
   const base = clip.framing || {};
   const f = { x: 0.5, y: 0.5, zoom: 1, ...base, ...(base[fmt.id] || {}) };
-  const sw = clip.info.width, sh = clip.info.height;
+  const { width: sw, height: sh } = (clip.files?.[fmt.id] ?? clip).info;
   const s = Math.max(fmt.width / sw, fmt.height / sh) * Math.max(1, f.zoom);
   const w = Math.ceil((sw * s) / 2) * 2, h = Math.ceil((sh * s) / 2) * 2;
   const cx = Math.round((w - fmt.width) * Math.min(1, Math.max(0, f.x)));
   const cy = Math.round((h - fmt.height) * Math.min(1, Math.max(0, f.y)));
   return { w, h, cx, cy, scale: s, focus: f };
+}
+
+export const MOTIONS = ['zoom-in', 'zoom-out', 'pan-left', 'pan-right', 'pan-up', 'pan-down'];
+
+// Start and end crop of a moving still, in one format. Each end is { w, h, left, top }: the scaled image size
+// and the (fractional) crop offset, in output pixels. at(p) gives the crop at progress 0..1, ease included.
+// Presets move by "amount" (default 0.12): zooms change scale by that much; pans travel that share of the frame.
+export function motionFor(clip, fmt) {
+  const m = clip.motion;
+  if (!m) return null;
+  const { focus } = framingFor(clip, fmt);
+  const { width: sw, height: sh } = (clip.files?.[fmt.id] ?? clip).info;
+  const cover = Math.max(fmt.width / sw, fmt.height / sh);
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  const point = (p) => ({ x: clamp(p.x ?? focus.x), y: clamp(p.y ?? focus.y), zoom: Math.max(1, p.zoom ?? Math.max(1, focus.zoom)) });
+  const amount = Number(m.amount ?? 0.12);
+  let from, to;
+  if (m.from && m.to) { from = point(m.from); to = point(m.to); } else {
+    const z = Math.max(1, focus.zoom);
+    if (m.type.startsWith('zoom')) {
+      [from, to] = [point({ zoom: z }), point({ zoom: z * (1 + amount) })];
+      if (m.type === 'zoom-out') [from, to] = [to, from];
+    } else {
+      // The camera travels toward the named side, centred on the focus point. Extra zoom is added only if the
+      // image has no room to travel on that axis.
+      const horizontal = /left|right/.test(m.type), ax = horizontal ? 'x' : 'y';
+      const size = horizontal ? fmt.width : fmt.height, full = (horizontal ? sw : sh) * cover;
+      const zoom = Math.max(z, (size * (1 + amount)) / full);
+      const span = (size * amount) / (full * zoom - size);
+      const start = Math.min(1 - span, Math.max(0, focus[ax] - span / 2));
+      [from, to] = [point({ zoom, [ax]: start }), point({ zoom, [ax]: start + span })];
+      if (/left|up/.test(m.type)) [from, to] = [to, from];
+    }
+  }
+  const ease = m.ease ?? 'linear';
+  const curve = (p) => (ease === 'in-out' ? p * p * (3 - 2 * p) : ease === 'out' ? 1 - (1 - p) ** 2 : p);
+  const at = (p) => {
+    const e = curve(p), mix = (k) => from[k] + (to[k] - from[k]) * e;
+    const scale = cover * mix('zoom'), w = sw * scale, h = sh * scale;
+    return { scale, w, h, left: (w - fmt.width) * mix('x'), top: (h - fmt.height) * mix('y') };
+  };
+  // Scale and position both change in a straight line only if a linear move changes the zoom or the focus, not both.
+  const linear = ease === 'linear' && (from.zoom === to.zoom || (from.x === to.x && from.y === to.y));
+  return { from, to, ease, at, linear, cover, maxScale: cover * Math.max(from.zoom, to.zoom) };
 }

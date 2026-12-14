@@ -16,7 +16,7 @@ import path from 'node:path';
 import { FORMATS } from './lib/formats.mjs';
 import { buildAss, textLines, getStyle } from './lib/styles.mjs';
 import {
-  FONTS_DIR, SAFE_ZONE_PNG, run, probe, die, filterPath, loadTimeline, requireValid, exportsDir, outName, framingFor, round3,
+  FONTS_DIR, SAFE_ZONE_PNG, run, probe, die, filterPath, loadTimeline, requireValid, exportsDir, outName, framingFor, motionFor, round3,
 } from './lib/common.mjs';
 
 const args = process.argv.slice(2);
@@ -74,6 +74,24 @@ function motionFilter(scalePct, horiz = 0, vert = 0) {
     + `</effect></filter>`;
 }
 
+// Zoom/pan of a still as Scale and Position keyframes, so the editor can retime or change the move.
+// A straight move needs two keyframes; eased or combined moves get one every 5 frames.
+function motionKeyframes(mo, frames, W, H) {
+  const last = Math.max(1, frames - 1), whens = [0];
+  if (!mo.linear) for (let f = 5; f < last; f += 5) whens.push(f);
+  whens.push(last);
+  const keys = whens.map((when) => {
+    const s = mo.at(when / last);
+    return { when, scale: s.scale * 100, horiz: (s.w / 2 - s.left - W / 2) / W, vert: (s.h / 2 - s.top - H / 2) / H };
+  });
+  const k0 = keys[0];
+  const center = (k) => `<value><horiz>${k.horiz.toFixed(5)}</horiz><vert>${k.vert.toFixed(5)}</vert></value>`;
+  return `<filter><effect><name>Basic Motion</name><effectid>basic</effectid><effectcategory>motion</effectcategory><effecttype>motion</effecttype><mediatype>video</mediatype>`
+    + `<parameter authoringApp="PremierePro"><parameterid>scale</parameterid><name>Scale</name><valuemin>0</valuemin><valuemax>1000</valuemax><value>${round3(k0.scale)}</value>${keys.map((k) => `<keyframe><when>${k.when}</when><value>${round3(k.scale)}</value></keyframe>`).join('')}</parameter>`
+    + `<parameter authoringApp="PremierePro"><parameterid>center</parameterid><name>Center</name>${center(k0)}${keys.map((k) => `<keyframe><when>${k.when}</when>${center(k)}</keyframe>`).join('')}</parameter>`
+    + `</effect></filter>`;
+}
+
 function levelFilter(db) {
   const lin = Math.pow(10, db / 20);
   return `<filter><effect><name>Audio Levels</name><effectid>audiolevels</effectid><effectcategory>audiolevels</effectcategory><effecttype>audiolevels</effecttype><mediatype>audio</mediatype><parameter authoringApp="PremierePro"><parameterid>level</parameterid><name>Level</name><valuemin>0</valuemin><valuemax>3.98109</valuemax><value>${round3(lin)}</value></parameter></effect></filter>`;
@@ -100,20 +118,22 @@ function exportFormat(fmt) {
   const v1 = [];
   const a1 = [];
   for (const c of tl.clips) {
+    const { abs, info } = c.files[fmt.id];
+    const mo = motionFor(c, fmt);
     const f = framingFor(c, fmt);
     // Offset of the source's center from the frame center, as a fraction of the frame size.
     const horiz = (f.w / 2 - f.cx - W / 2) / W;
     const vert = (f.h / 2 - f.cy - H / 2) / H;
-    const srcDur = c.info.isImage ? 108000 : fr(c.info.duration);
-    const inF = c.info.isImage ? 0 : fr(c.in);
+    const srcDur = info.isImage ? 108000 : fr(info.duration);
+    const inF = info.isImage ? 0 : fr(c.in);
     v1.push(clipitem({
-      name: `${c.id} ${path.basename(c.abs)}`, fileXml: fileXml(c.abs), srcDurFrames: srcDur,
+      name: `${c.id} ${path.basename(abs)}`, fileXml: fileXml(abs), srcDurFrames: srcDur,
       start: c.startFrame, end: c.startFrame + c.frames, inF, outF: inF + c.frames,
-      filters: motionFilter(f.scale * 100, horiz, vert),
+      filters: mo ? motionKeyframes(mo, c.frames, W, H) : motionFilter(f.scale * 100, horiz, vert),
     }));
     if (c.audio) {
       a1.push(clipitem({
-        name: `${c.id} ${path.basename(c.abs)}`, fileXml: fileXml(c.abs), srcDurFrames: srcDur,
+        name: `${c.id} ${path.basename(abs)}`, fileXml: fileXml(abs), srcDurFrames: srcDur,
         start: c.startFrame, end: c.startFrame + c.frames, inF, outF: inF + c.frames,
         filters: levelFilter(c.gainDb), audioTrack: 1,
       }));

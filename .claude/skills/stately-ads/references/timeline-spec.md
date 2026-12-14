@@ -41,10 +41,11 @@ One file per ad at `projects/<ad>/timeline.json`. It is the single source of tru
 
 | Field | Notes |
 |---|---|
-| `src` | Video or still image (jpg/png) |
+| `src` | Video or still image (jpg/png). One file, or one per format: `{ "9x16": "…", "4x5": "…" }` |
 | `in`, `out` | Source times in seconds. For stills, give `duration` instead |
 | `audio` | `true` keeps the clip's own sound (speech, ambience). Default `false` |
 | `gainDb` | Clip audio gain |
+| `motion` | Stills only: zoom or pan, e.g. `"zoom-in"`. See `photo-animation.md` |
 | `framing` | Cover-crop focus point. `x`, `y` from 0 (left/top) to 1 (right/bottom), default 0.5. `zoom` ≥ 1 punches in. Per-format overrides go under `"9x16"` / `"4x5"` |
 
 Clips play back to back; the program time of each clip is the sum of the ones before. To place a shot at an exact time, adjust the earlier clips' durations. There are no transitions: hard cuts only (see `shots-and-visual-style.md`).
@@ -99,7 +100,7 @@ It writes `timeline.json`: dialogue back to back; A-roll in lip sync wherever no
 | `dialogue[]` | As in `dialogue` above, plus an optional `line` (the words, for the reader) and per-segment `framing` for its A-roll |
 | `aroll.framing` | Default framing for the talking-head picture |
 | `broll[].from`, `to` | A program time in seconds, or a dialogue anchor: `"d5"` (start of d5), `"d5.end"`, `"d5+0.8"`, `"d9.end-0.3"`. Anchors survive changes to earlier segments |
-| `broll[].shots[]` | `src`, `in` (the source moment to show), optional `framing` and `note`. Each shot's length comes from the split; its `out` is computed |
+| `broll[].shots[]` | `src`, `in` (the source moment to show; not for photos), optional `framing`, `note` and, for photos, `motion`. Each shot's length comes from the split; its `out` is computed |
 | `music.in` | Seconds, or `"auto"`. Once the client approves a cut, write the chosen number in so later rounds keep the same music |
 | `snap` | Optional: `{ "window": 0.25, "edgeWindow": 0.2, "minStrength": 0.3 }` |
 | `text`, `overlays`, `voiceover`, `endcard`, `loudness` | Copied to the timeline as is |
