@@ -64,6 +64,8 @@ Add them in Claude under **Settings → Connectors**. Each editor signs in with 
 
 Open the `Stately` folder in the Claude Code tab and type *"Make a new ad"*. Claude should ask whether it is a **static** or a **video** ad. That means the `stately-ads` skill is loaded.
 
+To start a real ad, copy a template from [AD_REQUEST_TEMPLATES.md](AD_REQUEST_TEMPLATES.md), fill it in and paste it.
+
 ## Rules
 
 - Footage, music and exports never go to git (`.gitignore` excludes them).
