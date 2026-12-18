@@ -8,3 +8,4 @@ This repo is a shared workspace for editing **Stately** video ads (9:16 and 4:5 
 - `BrandAssets/` holds the original brand material. Treat it as read-only; the skill keeps its own working copies in `assets/`.
 - Never commit footage, music or exports (see `.gitignore`).
 - New editor? Install everything in `SETUP.md` first.
+- To start an ad, editors paste a filled-in template from `AD_REQUEST_TEMPLATES.md`.
