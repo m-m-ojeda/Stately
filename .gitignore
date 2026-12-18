@@ -30,3 +30,6 @@ projects/*/graphics/.work/
 
 # Reference statics (large originals; the skill keeps contact sheets in assets/examples/static/)
 BrandAssets/Reference Statics/
+
+# Office lock files
+~$*
