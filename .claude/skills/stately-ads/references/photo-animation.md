@@ -5,7 +5,7 @@ Two ways to move a photo. Pick the simplest one that does the job.
 | You want | Use | Editable in Premiere |
 |---|---|---|
 | One photo filling the frame with a slow zoom or pan | `motion` on the clip in `timeline.json` | Yes, as Scale and Position keyframes |
-| Several photos animated on a brand background: an outfit that builds piece by piece, or a stack of looks | `photo-motion.mjs` (HyperFrames) | No, it arrives as a finished video. Move or trim it there; change the content in its JSON and render again |
+| Several photos animated on a brand background: an outfit that builds piece by piece, a stack of looks, or a product carousel | `photo-motion.mjs` (HyperFrames) | No, it arrives as a finished video. Move or trim it there; change the content in its JSON and render again |
 
 Making the person in a photo move (walk, turn) is AI video and not part of this skill.
 
@@ -47,7 +47,7 @@ It renders `graphics/<id>_9x16.mp4` and `_4x5.mp4` (about 15 s each) and prints 
 
 | Field | Notes |
 |---|---|
-| `template` | `outfit-build`: 1–8 pieces arrive one by one into a flat lay, laid out automatically. `looks`: 1–12 full photos land on each other like cards |
+| `template` | `outfit-build`: 1–8 pieces arrive one by one into a flat lay, laid out automatically. `looks`: 1–12 full photos land on each other like cards. `carousel`: see below |
 | `mode` | The ad's mode. Sets the title style: HK Grotesk with IvyOra for `*emphasis*` (branded), or white HK Grotesk Bold with black stroke (native) |
 | `background` | `clay` (default), `cream`, `sand`, `olive`, `dark-blue`, `medium-green`, `charcoal`, or `none` for a transparent `.mov` to use in `overlays` over footage |
 | `duration` | Seconds. Leave at least 1 s after the last piece lands |
@@ -55,6 +55,34 @@ It renders `graphics/<id>_9x16.mp4` and `_4x5.mp4` (about 15 s each) and prints 
 | `title` | Optional, up to 2 lines, from the script. On screen from frame 1, inside the safe zone |
 | `items` | File paths relative to the ad folder, in order of appearance. As an object: `src`, `at` (second it lands), `focus` (`{x, y}` crop point in `looks`; default keeps the top, where the face is), `cutout` (below) |
 | `sync` | Optional. Moves each landing to the nearest music hit. `in` is the ad's `music.in`; `start` is the program time where the graphic begins |
+
+### Carousel
+
+Product shots slide sideways on the beat under a fixed logo, above a fixed offer, and by default end back on the first photo so the ad loops (or hold the last photo, see `ending`). Example: `projects/BoxCarouselTest/graphics/carousel.json`.
+
+```json
+{
+  "template": "carousel",
+  "mode": "branded",
+  "background": "clay",
+  "items": ["footage/regal1.jpg", "footage/sharp1.jpg"],
+  "beatsPer": 2,
+  "sync": { "src": "music/Track.mp3", "in": 1.765, "start": 0 },
+  "logo": "charcoal",
+  "offer": { "label": "Holiday Sale", "text": ["Get a bonus outfit", "in your first 2 boxes"], "code": "Code: 2BOXBONUS" }
+}
+```
+
+- The script sets the duration. Each photo holds for `beatsPer` beats (default 2); without `sync`, for `hold` seconds (default 1.3). Set `in` on a downbeat from `beats.mjs`, and use the same value for `music.in` in the timeline.
+- Photos: 2–12 product shots with the same proportions and framing, centered on a light, plain backdrop with margin around the product. Square works best. The backdrop is blended into the brand color, so the slides show no seams; the floor shadow stays.
+- `background` must be light: `clay`, `cream` or `sand`.
+- `logo`: a wordmark color from `assets/logos/`, or `false` (default `charcoal`, or `dark-citrus` over a photo background).
+- `direction`: `right` (default), `left`, or `alternate` (back and forth: each slide comes in from the other side).
+- `ending`: `loop` (default) slides back to the first photo; `hold` ends on the last photo, held for `endBeats` beats (default twice `beatsPer`). Use `hold` when the last box should be seen longer, and set the music `fadeOut` in `timeline.json` to cover most of that hold (e.g. 2.4 s over a 4-beat hold).
+- `backgroundImage`: a photo behind everything, e.g. a blurred winter street, instead of a brand color. The product shots are then cut out: the garments with HyperFrames' background removal (an AI model, downloaded on first use), the box and its floor shadow by color. Offer text turns Clay with a soft shadow. Keep the photo calm and dark enough for the text, and check the cutouts in the review sheet.
+- `snow`: `true` (or `{ "count": 140 }`) adds gently falling snow over everything. It loops seamlessly.
+- `offer`: `label`, `text` and `code` are each optional. Use the exact offer in the brief and confirm it is live. Sentence case, no bold, one Dark Citrus label: a plain label, not a sticker or badge.
+- Alternate box colors so neighboring slides differ.
 
 ### Which photos work
 

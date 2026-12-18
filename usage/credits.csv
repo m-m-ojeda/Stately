@@ -1,0 +1,11 @@
+date,platform,project,item,model,amount,unit,via,job,balance_after,note
+2026-12-15,higgsfield,AIShotTest,kf_porch_a,gpt_image_2_6,2,credits,connector,af8cea16-84b2-4c10-a62e-bdd9ef329591,,"Keyframe, rejected (third-party logo)"
+2026-12-15,higgsfield,AIShotTest,kf_porch_b,gpt_image_2_6,2,credits,connector,284c7d7d-be91-4251-b0c6-f65b161dab05,,"Keyframe, rejected (old serif wordmark)"
+2026-12-15,higgsfield,AIShotTest,kf_porch_b_fixed,seedream_5_5,1.5,credits,connector,0cf8dc8d-89ad-4d7b-a730-7e6e005cda3f,,"Keyframe fix pass, approved"
+2026-12-15,higgsfield,AIShotTest,porch_sip,seedance_2_5,80,credits,connector,31725d71-c60c-4776-8672-516c84975e58,,"Shot, Seedance 1080p"
+2026-12-15,higgsfield,AIShotTest,porch_sip_kling,kling3_0_turbo,10,credits,connector,fd01b7aa-8600-4c98-93af-1d6c1ead4a77,2904.16,"Shot, Kling Turbo 1080p comparison"
+2026-12-15,elevenlabs,AIShotTest,vo_test_easton,eleven_v4,65,credits,connector,ObDx7D9j1MpcQso7E67W,,"Test VO, voice Easton (CJwaa6QLx3f9LXu0uBeq), copy from statelymen.com, 9.5 s"
+2026-12-15,higgsfield,ChristmasBoxTest,bow_place_a,kling3_0_turbo,10,credits,connector,2f81357e-618d-4bf9-bc78-f01c0ad27bb2,2894.16,start frame = BlackBox_Outfit1_9x16 @15.85s; red bow
+2026-12-16,higgsfield,ChristmasBoxTest,"kf_bow_mid_a (seedream, download failed, not used)",seedream_5_5,2,credits,connector,6ef10e13-f626-46a2-b56c-695027eadf78,2891.16,
+2026-12-16,higgsfield,ChristmasBoxTest,kf_bow_mid_b (seedream keyframe),seedream_5_5,2,credits,connector,de07052f-a1e6-42b6-9551-63a5a88fc5ab,2891.16,
+2026-12-16,higgsfield,ChristmasBoxTest,bow_place_b,kling4_0,15,credits,connector,f90d7465-e330-48dc-b56c-f4bc72734dab,1858.16,"start=real clean frame, mid=kf_bow_mid_b, end=end_frame_bow"

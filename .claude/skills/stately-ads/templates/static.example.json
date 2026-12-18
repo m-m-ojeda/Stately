@@ -1,0 +1,18 @@
+{
+  "ad": "{{AD}}",
+  "version": "V01",
+  "type": "static",
+  "mode": "branded",
+  "formats": ["4x5", "9x16"],
+  "figma": { "fileKey": null },
+  "images": { "hero": { "src": "footage/hero.jpg", "focus": [0.5, 0.4] } },
+  "background": { "type": "photo", "image": "hero", "overlay": 0.3 },
+  "stack": { "anchor": "center", "align": "center" },
+  "text": [
+    { "role": "eyebrow", "text": "Upgrading your style is" },
+    { "role": "headline", "text": "*Self Improvement*" },
+    { "role": "sub", "text": "A real stylist picks head-to-toe outfits for you." },
+    { "role": "cta", "text": "Take your style quiz" }
+  ],
+  "logo": { "color": "clay", "position": "bottom" }
+}

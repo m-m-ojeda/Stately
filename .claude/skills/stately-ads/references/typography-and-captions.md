@@ -27,6 +27,8 @@ Native rules:
 | `brand-eyebrow` | HK Grotesk Regular, all caps | 32 | Dark Citrus | +7% | 32 chars × 1 line | `top` | Small kicker above a caption. The only colored type allowed |
 | `brand-signature` | HK Grotesk Regular | 42 | Cream | +3% | 24 chars × 1 line | `lower-right` | Sign-off like "Styled By Stately" |
 | `brand-dark-caption` | HK Grotesk Regular | 60 | Charcoal | +3% | 28 chars × 3 lines | `center` | `brand-caption` for light backgrounds (top-down box on white) |
+| `brand-statement` | HK Grotesk Medium | 78 | Cream | +3% | 26 chars × 2 lines | `center` | One line that runs the whole ad over busy or mid-grey backgrounds (the patterned box lid). Soft shadow; `*words*` in IvyOra |
+| `brand-dark-statement` | HK Grotesk Medium | 78 | Charcoal | +3% | 26 chars × 2 lines | `center` | `brand-statement` for light backgrounds. To keep a line on screen through a light/dark change, split it into two items at the frame where the background flips (ChristmasBoxTest V04: Cream over the lid, Charcoal from the frame the lid closes) |
 
 Branded rules:
 - **No all caps** except `brand-eyebrow`. No Bold/Black. No colored type except the eyebrow.

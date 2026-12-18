@@ -18,10 +18,20 @@ Warm, natural and real. Men who look like customers (35–60 mostly, mixed ethni
 | **Unboxing reaction** | Lifting the lid, pulling out pieces, tags/labels visible | Native | J304, J300 |
 | **Fabric / detail close-up** | Knit texture, collar, cuffs, belt, watch, shoes | Both | J480, Stately Ad 2 |
 | **Faceless torso / hands** | Confident gesture, glass in hand, no face | Branded | Stately Ad 2, J435 |
-| **Flat lay / suitcase** | The full outfit laid out | Branded | Stately Ad 2 |
+| **Flatlay (flat lay)** | Stately clothes seen from directly above, for example folded on a bed or on a solid color. See "Flatlay" below | Both, and statics | Stately Ad 2 (suitcase), J192, J223, J456 |
 | **Quiz screen** | Laptop/phone showing the style quiz or pattern preferences | Native | J300 |
 | **Lifestyle hero** | Man in context (bar, dinner, office, outdoors), relaxed confidence | Both | J484, J165 |
 | **Split screen** | Two states side by side (stiff vs sloppy) | Branded | J484 |
+
+### Flatlay
+
+Many briefs ask for a "Flatlay" (also written "flat lay"). It means **a shot of Stately clothes seen from directly above (top-down)**, for example folded on a bed or on a solid-color background. It appears in both videos and statics.
+
+- The clothes are the subject. A man wearing the outfit, or clothes held up to camera, is not a flatlay.
+- **In videos, full screen:** generally use video footage of the flatlay, not a still.
+- **In videos, inset over another shot** (for example, the clothes in a circle on top of a take): a still image is common and fine.
+- If a full-screen flatlay exists only as a photo, say so, and move it as described in `photo-animation.md`.
+- To find one in Air, search for "flat lay", "laid out" and "folded on bed" as well as "flatlay".
 
 ## Pacing
 
@@ -61,6 +71,8 @@ The creator tells the story to camera; B-roll covers the speech and shows what h
 - Women may appear as partners/dates in lifestyle scenes; the man and his outfit stay the subject.
 
 ## AI-generated footage checklist
+
+Generating AI shots (models, prompts, costs, the full checklist): `ai-shots.md`.
 
 Reject or regenerate when you see:
 - golden-hour lighting or a sunset-orange cast;

@@ -54,6 +54,14 @@ export const STYLES = {
     mode: 'branded', font: 'HK Grotesk', size: 60, color: COLORS.charcoal, tracking: 3,
     maxChars: 28, maxLines: 3, position: 'center', emphasis: true,
   },
+  'brand-statement': {
+    mode: 'branded', font: 'HK Grotesk Medium', size: 78, color: COLORS.cream, tracking: 3,
+    softShadow: true, maxChars: 26, maxLines: 2, position: 'center', emphasis: true,
+  },
+  'brand-dark-statement': {
+    mode: 'branded', font: 'HK Grotesk Medium', size: 78, color: COLORS.charcoal, tracking: 3,
+    maxChars: 26, maxLines: 2, position: 'center', emphasis: true,
+  },
   'brand-eyebrow': {
     mode: 'branded', font: 'HK Grotesk', size: 32, color: COLORS.darkCitrus, tracking: 7,
     uppercase: true, allowCaps: true, maxChars: 32, maxLines: 1, position: 'top',

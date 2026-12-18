@@ -16,7 +16,7 @@ Run after `qa.mjs` passes. Look at `exports/review/<file>_sheet.jpg` (frames wit
 - [ ] One mode only (Branded or Native) and its presets only.
 - [ ] Palette only; type color correct for the mode.
 - [ ] No old logo or old box anywhere in the footage.
-- [ ] AI shots: no golden-hour light, no toothy smiles, no warped hands or garbled text. (Smiles on real talent are fine.)
+- [ ] AI shots: no golden-hour light, no toothy smiles, no warped hands or garbled text, no logos on clothing, the box wordmark right. (Smiles on real talent are fine.) Every AI file is approved in `ai/ai-log.json` (`ai-shots.md`).
 - [ ] Talent looks real; outfit level matches the persona.
 - [ ] Every claim, price or offer on screen is in the script.
 - [ ] Nothing contradicts the site (`website.md`, "Words to avoid"): no "free returns"/refunds, no "algorithm", no "pay for what you keep".

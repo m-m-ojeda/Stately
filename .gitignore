@@ -4,6 +4,9 @@ projects/*/music/
 projects/*/audio/
 projects/*/exports/
 projects/*/graphics/*.mov
+projects/*/graphics/ae/*.mov
+projects/*/graphics/ae/.work/
+projects/*/figma/.work/
 
 # Large reference videos (the skill keeps contact sheets of them)
 BrandAssets/Reference Ads/*.mp4
@@ -24,3 +27,6 @@ Adobe Premiere Pro Auto-Save/
 # Rendered photo animations (rebuild with photo-motion.mjs)
 projects/*/graphics/*.mp4
 projects/*/graphics/.work/
+
+# Reference statics (large originals; the skill keeps contact sheets in assets/examples/static/)
+BrandAssets/Reference Statics/
