@@ -7,3 +7,4 @@ This repo is a shared workspace for editing **Stately** video ads (9:16 and 4:5 
 - One folder per ad in `projects/<AdCode_Name>/`. Create it with `node .claude/skills/stately-ads/scripts/new-project.mjs <AdCode_Name>`.
 - `BrandAssets/` holds the original brand material. Treat it as read-only; the skill keeps its own working copies in `assets/`.
 - Never commit footage, music or exports (see `.gitignore`).
+- New editor? Install everything in `SETUP.md` first.
