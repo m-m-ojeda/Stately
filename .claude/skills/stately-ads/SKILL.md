@@ -1,6 +1,6 @@
 ---
 name: stately-ads
-description: Script, edit, caption, render and QA video ads, and design static ads in Figma, for Stately (men's styling subscription) in 9:16 and 4:5 for Meta (Instagram, Facebook) and TikTok, in the brand's two modes (Branded and Native/UGC), and export the edit to Premiere Pro (XML) and the text to After Effects (.aep, ProRes 4444 with alpha). Also generates AI shots and whole AI ads with Higgsfield, and AI voiceover with ElevenLabs, under the same brand rules. Use for any Stately video, static ad (image ad, Figma), ad, cut, edit, hook, caption, endcard, voiceover (VO, voice, ElevenLabs), AI shot, static-to-video, Premiere handoff or After Effects text (.aep, ProRes 4444), even when the request only says "make a new ad" or names a board in Air.
+description: Script, edit, caption, render and QA video ads, and design static ads in Figma, for Stately (men's styling subscription) in 9:16 and 4:5 for Meta (Instagram, Facebook) and TikTok, in the brand's two modes (Branded and Native/UGC), and export the edit to Premiere Pro (XML) and the text to After Effects (.aep, ProRes 4444 with alpha). Also generates AI shots and whole AI ads with Higgsfield, and AI voiceover with ElevenLabs, under the same brand rules. Use for any Stately video, static ad (image ad, Figma), ad, cut, edit, hook, caption, endcard, voiceover (VO, voice, ElevenLabs), AI shot, static-to-video, Premiere handoff or After Effects text (.aep, ProRes 4444), and for ad ideas, inspiration, concepts or reference ads (what ad to make for a persona or with an Air board, processing new references), even when the request only says "make a new ad" or names a board in Air.
 ---
 
 # Stately Ads
@@ -24,6 +24,10 @@ All output is in **English** (US): copy, captions, file names, notes. The team i
 10. **Audio:** final mix at −14 LUFS integrated, true peak ≤ −1 dBTP. Music (from Artlist, attached per ad) ducks under voice.
 11. **AI credits: ask before every video.** Before generating any AI video (first take, retry, batch, upscale), show the person the model menu with live credit quotes (cheapest model that can do the shot recommended; Seedance only when needed) and wait for their pick. Shots are generated without sound unless the brief or the person asks for it (pass the model's audio-off setting). The menu always includes the free route when it fits: the person makes the shot on higgsfield.ai with the plan's unlimited generations (e.g. Kling 2.5 Turbo) and you bring it in with `ai-fetch.mjs --via web`. Stills under 20 credits need no ask, but say what they cost. See `references/ai-shots.md`.
 12. **AI voiceover: the editor picks the voice first.** Before generating any voiceover, show the voice shortlist with its preview links (`references/voiceover.md`), recommend 2–3 for the persona, quote the take, and wait for the pick. The script is read word for word from the brief.
+
+## Ideas and inspiration
+
+When the editor wants ideas ("give me ideas for The Casualist", "what can I make with this board?") or asks to process new reference ads, follow `references/inspiration.md`. The library holds other brands' ads as idea cards: take only the creative idea (story, pacing, tone), never their look, words, claims or offers. **Our brand always wins.** Rule 0 waits until an idea is picked.
 
 ## Workflow (video)
 
@@ -56,6 +60,7 @@ For a static ad, follow the workflow in `references/static-ads.md` instead.
 | Shot types (including what "Flatlay" means in a brief), lighting, grading, pacing, picking B-roll moments, smiles (real vs AI) | `references/shots-and-visual-style.md` |
 | What the brand rejected | `references/dos-and-donts.md` (images in `assets/examples/dont/`) |
 | Annotated reference ads, top performers | `references/examples.md` (sheets in `assets/examples/reference/`) |
+| **Ad ideas**: the library of other brands' ads, how to suggest ideas, how to add references | `references/inspiration.md` (cards listed in `references/inspiration/INDEX.md`) |
 | `timeline.json` format, and `cut.json` for talking head + B-roll | `references/timeline-spec.md` |
 | Animating photos: zoom/pan, outfit build, looks stack, product carousel | `references/photo-animation.md` |
 | AI shots and whole AI ads with Higgsfield: models, prompts, costs, checklist | `references/ai-shots.md` |

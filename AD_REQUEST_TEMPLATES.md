@@ -7,6 +7,26 @@ Copy one of these templates, fill in the `<...>` fields and paste it into the Cl
 
 ---
 
+## Looking for ideas
+
+No ad in mind yet? Paste one of these. Claude suggests 3 to 5 ideas from the inspiration library and our own ads. Hook lines in the ideas are drafts; the final copy still comes from you.
+
+```
+Give me ad ideas for Stately.
+
+Persona: <The Executive | The Dating Dude | The Effort Minimizer | The Perfect Fit Finder | The Casualist | any>
+Theme or season: <e.g. New Year, wedding season, or none>
+Format: <video | static | either>
+```
+
+```
+What ads can I make with this Air board? <board name or link>
+```
+
+To add references, drop the files in the "Stately reference ads" folder in Google Drive. You can say in the file name what you liked, e.g. `ONLY THE OPENER.mp4`. Then, on a computer with that folder synced, ask: `Process the new reference ads.`
+
+---
+
 ## Video ad
 
 ```
