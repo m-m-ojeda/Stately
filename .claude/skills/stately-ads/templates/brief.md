@@ -8,13 +8,13 @@
 - **Mode (REQUIRED):** Branded | Native/UGC
 - **Persona (REQUIRED):** The Executive | The Dating Dude | The Effort Minimizer | The Perfect Fit Finder | The Casualist
 - **Formats:** 9x16, 4x5
-- **Target length:** __ s (+ 2.5 s endcard)
+- **Target length:** __ s (+ 2 s endcard)
 - **Platforms:** Meta (Reels/Feed/Stories), TikTok
 
 ## Sources
 - **Air board (REQUIRED):** <board name or link>
 - **Music (Artlist):** `music/<file>` (attached)
-- **Endcard:** default | attached: `<file 9x16>`, `<file 4x5>`
+- **Endcard (REQUIRED):** With offer | No offer
 - **Voiceover / creator audio:** none | on-camera | `audio/<file>`
 - **Extra graphics (HyperFrames overlays):** none | describe
 

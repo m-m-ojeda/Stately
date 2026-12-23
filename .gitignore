@@ -2,6 +2,7 @@
 projects/*/footage/
 projects/*/music/
 projects/*/audio/
+projects/*/endcard/
 projects/*/exports/
 projects/*/graphics/*.mov
 projects/*/graphics/ae/*.mov

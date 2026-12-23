@@ -10,7 +10,7 @@ The mechanism beats, in some order, appear in almost every Stately ad:
 3. **The stylist:** "a real stylist picked it", "even told them the patterns I don't like".
 4. **The box:** the green Stately box at the door, then the unboxing (hands, tissue, folded pieces, premium brand labels).
 5. **The result:** the outfit worn in a real-life moment (date, office, dinner, airport, kids' game).
-6. **The endcard:** the quiz CTA and the offer (stock endcard).
+6. **The endcard:** the quiz CTA, with or without the offer, as the brief says.
 
 ## Hooks (first 2 seconds)
 
@@ -65,4 +65,4 @@ Native. The creator talks to camera (car, couch, kitchen) and tells the whole st
 - Copy, claims and offers come from the script in the brief. If the script has no on-screen text, derive it from the voiceover, not from your own ideas. For brand voice and to fact-check claims, see `website.md`.
 - Use brand language: "stylist-picked outfits", "delivered to your door", "a real stylist", "premium brand pieces", "dress your age", "dressing sharp", "style quiz", "bonus outfit in your first two boxes" (only if the brief's offer says so).
 - Avoid: "cheap", "deal of the year", hype superlatives, fake urgency, "alpha", "boss", fashion jargon.
-- The endcard says "Take your style quiz". Don't repeat the CTA as on-screen text unless the script asks.
+- The endcard says "Take the style quiz". Don't repeat the CTA as on-screen text unless the script asks.

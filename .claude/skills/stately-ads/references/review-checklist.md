@@ -10,7 +10,7 @@ Run after `qa.mjs` passes. Look at `exports/review/<file>_sheet.jpg` (frames wit
 - [ ] When he names Stately, the brand is on screen (site, quiz, box).
 - [ ] Talking head + B-roll: after the product reveal, B-roll shots are ~0.7–1.2 s and cut on the music; the CTA line is on camera.
 - [ ] Outfit shots show him posing or showing the outfit, not explaining it.
-- [ ] It ends on the endcard; no second CTA.
+- [ ] It ends on the endcard the brief asks for (With offer or No offer); no second CTA. The offer in the script matches the one on the endcard.
 
 ## Brand
 - [ ] One mode only (Branded or Native) and its presets only.

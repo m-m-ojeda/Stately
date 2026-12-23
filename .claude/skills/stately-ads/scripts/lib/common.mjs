@@ -10,7 +10,10 @@ import { STYLES } from './styles.mjs';
 export const SKILL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ASSETS = path.join(SKILL_DIR, 'assets');
 export const FONTS_DIR = path.join(ASSETS, 'fonts');
-export const DEFAULT_ENDCARDS = {
+// The endcards in use live in Air (references/endcards.md) and are downloaded per ad to
+// projects/<ad>/endcard/<offer|no-offer>-<format>.mp4. These older ones are kept as a backup ("legacy").
+export const ENDCARD_KINDS = ['offer', 'no-offer'];
+export const LEGACY_ENDCARDS = {
   '9x16': path.join(ASSETS, 'endcards', 'endcard-9x16.mp4'),
   '4x5': path.join(ASSETS, 'endcards', 'endcard-4x5.mp4'),
 };
@@ -175,14 +178,21 @@ export function loadTimeline(file) {
   if (tl.endcard === null || tl.endcard === false) {
     tl.endcardFiles = null;
     warnings.push('No endcard. Every Stately ad should end on the endcard unless the brief says otherwise.');
+  } else if (tl.endcard === undefined || tl.endcard === 'default' || (typeof tl.endcard === 'string' && tl.endcard !== 'legacy' && !ENDCARD_KINDS.includes(tl.endcard))) {
+    tl.endcardFiles = null;
+    errors.push(`"endcard" must be "offer" or "no-offer"${tl.endcard ? ` (got "${tl.endcard}")` : ''}. Ask the editor which one this ad uses, then get it from Air (references/endcards.md).`);
   } else {
-    const ec = tl.endcard && tl.endcard !== 'default' ? tl.endcard : DEFAULT_ENDCARDS;
+    const kind = ENDCARD_KINDS.includes(tl.endcard) ? tl.endcard : null;
     tl.endcardFiles = {};
     for (const f of tl.formats) {
-      const p = ec === DEFAULT_ENDCARDS ? ec[f] : res(ec[f]);
-      if (!p || !fs.existsSync(p)) { errors.push(`Endcard for ${f} not found: ${p}`); continue; }
+      const p = kind ? path.join(dir, 'endcard', `${kind}-${f}.mp4`) : tl.endcard === 'legacy' ? LEGACY_ENDCARDS[f] : res(tl.endcard[f]);
+      if (!p || !fs.existsSync(p)) {
+        errors.push(`Endcard for ${f} not found: ${p}.${kind ? ' Download it from the Air board (references/endcards.md).' : ''}`);
+        continue;
+      }
       tl.endcardFiles[f] = p;
     }
+    if (tl.endcard === 'legacy') warnings.push('This ad uses the old endcard, which is no longer in use. Use "offer" or "no-offer".');
   }
   const ecDurs = tl.endcardFiles ? Object.values(tl.endcardFiles).map((p) => probe(p).duration) : [0];
   tl.endcardFrames = Math.round(Math.max(...ecDurs) * FPS);

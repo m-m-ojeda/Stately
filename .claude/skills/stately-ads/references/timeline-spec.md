@@ -15,7 +15,7 @@ One file per ad at `projects/<ad>/timeline.json`. It is the single source of tru
   "overlays": [ ... ],
   "music": { ... },
   "voiceover": { ... },
-  "endcard": "default",
+  "endcard": "offer",
   "loudness": -14
 }
 ```
@@ -29,7 +29,7 @@ One file per ad at `projects/<ad>/timeline.json`. It is the single source of tru
 | `mode` | yes | `"native"` or `"branded"`. Text styles must match (`native-*` / `brand-*`) |
 | `persona` | no | `the-executive`, `the-dating-dude`, `the-effort-minimizer`, `the-perfect-fit-finder`, `the-casualist` (for the record) |
 | `formats` | no | Default both. Set `["4x5"]` (or `["9x16"]`) to iterate on one format until the client approves the cut, then remove it to render both |
-| `endcard` | no | `"default"` (stock endcard), `{"9x16": "path", "4x5": "path"}` for an attached one, or `null` for none (QA warns) |
+| `endcard` | yes | `"offer"` or `"no-offer"`, as the brief says. Read from `projects/<ad>/endcard/<offer\|no-offer>-<format>.mp4`, downloaded from Air (`endcards.md`). Also `{"9x16": "path", "4x5": "path"}` for one the editor attaches, or `null` for none (QA warns). `"default"` is no longer valid; `"legacy"` is the old endcard, only if the editor asks for it |
 | `loudness` | no | Target LUFS, default −14 |
 
 ## `clips` (main track, played in order)

@@ -28,7 +28,7 @@ From `assets/safe-zones/` (the team's own guides, measured to the pixel). Everyt
 Rules:
 - **All text** must be fully inside the safe area. `qa.mjs` renders each text item and checks every pixel against the mask.
 - **Faces, the box and the outfit** should sit inside the safe area too, especially in the first 3 s and in product moments. QA can't check this. Look at the review sheets.
-- The endcard is pre-built for both formats. Don't put anything over it.
+- The endcard is pre-built for each format (`endcards.md`). Don't put anything over it.
 
 ## Reframing between formats
 
@@ -39,7 +39,7 @@ Rules:
 
 ## Length
 
-| Type | Typical length (body + 2.5 s endcard) |
+| Type | Typical length (body + 2 s endcard) |
 |---|---|
 | Statement/branded | 10–20 s (Stately Ad 2: 11 s) |
 | Before/after, transformation | 15–30 s |

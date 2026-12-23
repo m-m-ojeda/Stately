@@ -164,10 +164,11 @@ const tl = {
   overlays: cut.overlays ?? [],
   ...(music ? { music: { src: music.src, in: music.in, gainDb: music.gainDb, fadeIn: music.fadeIn, fadeOut: music.fadeOut, duck: music.duck } } : {}),
   ...(cut.voiceover ? { voiceover: cut.voiceover } : {}),
-  endcard: cut.endcard ?? 'default',
+  endcard: cut.endcard,
   loudness: cut.loudness ?? -14,
 };
 for (const k of ['ad', 'mode', 'persona']) if (!tl[k]) die(`cut.json needs "${k}".`);
+if (tl.endcard === undefined || tl.endcard === 'default') die('cut.json needs "endcard": "offer" or "no-offer" (references/endcards.md).');
 
 console.log('B-roll cuts (program s):\n  ' + (report.join('\n  ') || '(none)'));
 let p = 0;

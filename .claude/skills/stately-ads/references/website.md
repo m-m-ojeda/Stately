@@ -49,7 +49,7 @@ Prices, offers and numbers change. **Before suggesting any price, offer or stat,
 ## Current promo (time-limited)
 
 - Holiday sale: "2-piece bonus outfit in your first 2 boxes", code `2BOXBONUS`.
-- This matches the default endcard line "GET A BONUS OUTFIT IN YOUR FIRST TWO BOXES".
+- The With offer endcard carries its own offer line (`endcards.md`), "GET $200 IN BONUS CLOTHES" as of Dec 23, 2026. It is worded differently from the sale above: if a script names an offer, check that it matches the endcard.
 - If a script mentions a different offer, confirm it's current.
 
 ## Words to avoid (they contradict the site)

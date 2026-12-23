@@ -25,6 +25,6 @@ Every Stately ad is either **Branded** or **Native/UGC**. Decide the mode in the
 
 ## What stays fixed in both modes
 
-- The brand palette, the current wordmark, the stock endcard, the safe zones, HK Grotesk/IvyOra only.
+- The brand palette, the current wordmark, the current endcard, the safe zones, HK Grotesk/IvyOra only.
 - The DON'Ts (`dos-and-donts.md`), including the AI-shot rules.
 - Copy comes from the script; never invent claims.

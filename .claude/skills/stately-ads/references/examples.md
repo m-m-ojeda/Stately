@@ -50,5 +50,5 @@ Contact sheets (12 frames across each video) and stills are in `assets/examples/
 - **J301 Maturing Is** and **J313 Goal At 60** (statics): age-reframe hooks; J313 shows the offer code in a Dark Citrus pill.
 - **J435 Nine-to-Five Scale** (statics): the Branded headline system on warm lifestyle crops, left-aligned headline + sub + signature.
 
-## Endcard (stock)
-Olive background, a Cream wordmark builds in, a Dark Citrus pill "TAKE YOUR STYLE QUIZ", and "GET A BONUS OUTFIT IN YOUR FIRST TWO BOXES". 2.47 s, silent. Files: `assets/endcards/endcard-9x16.mp4`, `endcard-4x5.mp4`.
+## Endcard (old, in these reference ads)
+The current endcards are in `endcards.md`. These ads end on the old one: olive background, a Cream wordmark builds in, a Dark Citrus pill "TAKE YOUR STYLE QUIZ", and "GET A BONUS OUTFIT IN YOUR FIRST TWO BOXES". 2.47 s, silent.

@@ -14,5 +14,5 @@
   ],
   "overlays": [],
   "music": { "src": "music/track.wav", "in": 0, "gainDb": -8, "fadeIn": 0, "fadeOut": 1.5, "duck": true },
-  "endcard": "default"
+  "endcard": "ASK: offer | no-offer"
 }

@@ -22,7 +22,7 @@ const root = rootIdx >= 0 ? path.resolve(args[rootIdx + 1]) : path.join(repo, 'p
 const dir = path.join(root, name);
 if (fs.existsSync(dir)) die(`${dir} already exists.`);
 
-const subs = isStatic ? ['footage', 'exports'] : ['footage', 'music', 'audio', 'graphics', 'exports'];
+const subs = isStatic ? ['footage', 'exports'] : ['footage', 'music', 'audio', 'graphics', 'endcard', 'exports'];
 for (const sub of subs) fs.mkdirSync(path.join(dir, sub), { recursive: true });
 const fill = (f) => fs.readFileSync(path.join(SKILL_DIR, 'templates', f), 'utf8').replaceAll('{{AD}}', name);
 if (isStatic) {
@@ -45,4 +45,5 @@ console.log(`Created ${path.relative(process.cwd(), dir)}/
   music/          Artlist track
   audio/          voiceover, if any
   graphics/       HyperFrames overlays (ProRes 4444 / PNG with alpha)
+  endcard/        endcard from Air, offer or no-offer (references/endcards.md)
   exports/        renders, review sheets, Premiere XML`);

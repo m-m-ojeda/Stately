@@ -31,5 +31,5 @@ The common thread: **type and layout that aren't ours, bad or generic imagery, t
 - Use real-looking men in real places, warm natural light, clothes that fit.
 - Make the green Stately box a hero.
 - Keep text short, one idea per card, in the mode's preset styles.
-- End on the stock endcard.
+- End on the current endcard, With offer or No offer as the brief says.
 - Match the outfit level to the persona (`client-personas.md`): elevated basics for The Casualist, tailoring for The Executive.

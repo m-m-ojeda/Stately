@@ -16,11 +16,11 @@ Ad code / name: <J000_ShortName>
 Mode (REQUIRED): <Branded | Native/UGC>
 Persona (REQUIRED): <The Executive | The Dating Dude | The Effort Minimizer | The Perfect Fit Finder | The Casualist>
 Formats: 9x16 and 4x5
-Target length: <__ s> (plus the 2.5 s endcard)
+Target length: <__ s> (plus the 2 s endcard)
 
 Air board (REQUIRED): <board name or link>
 Music (Artlist): <file name, or "I'll attach it">
-Endcard: <default | I'll attach mine>
+Endcard (REQUIRED): <With offer | No offer>
 Voice: <none | creator on camera | AI voiceover (show me the voice shortlist first)>
 AI shots: <none | describe the shots you need>
 Reference ads: <e.g. Stately Ad 2, J484, or none>
@@ -81,11 +81,11 @@ Ad code / name: J999_DressLikeIt
 Mode (REQUIRED): Branded
 Persona (REQUIRED): The Executive
 Formats: 9x16 and 4x5
-Target length: 11 s (plus the 2.5 s endcard)
+Target length: 11 s (plus the 2 s endcard)
 
 Air board (REQUIRED): <the campaign's Air board>
 Music (Artlist): I'll attach it
-Endcard: default
+Endcard (REQUIRED): No offer
 Voice: none
 AI shots: none
 Reference ads: Stately Ad 2
